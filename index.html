@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ديوان العَروض | موسوعة الشعر العربي</title>
+
+    <!-- خطوط عربية أصيلة وعصرية من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        poetry: ['Amiri', 'serif'],
+                        calligraphy: ['Aref Ruqaa', 'serif'],
+                    },
+                    colors: {
+                        ivory: {
+                            50: '#FDFCFA',
+                            100: '#F8F6F1',
+                            200: '#EFEBE1',
+                            300: '#E2DCCE',
+                        },
+                        tealbrand: {
+                            50: '#F0FAF8',
+                            100: '#D9F2ED',
+                            200: '#B2E4DB',
+                            500: '#168A7B',
+                            600: '#0F766E',
+                            700: '#0D5E58',
+                            800: '#0B4A46',
+                            900: '#093835',
+                        },
+                        gold: {
+                            50: '#FDFBF5',
+                            100: '#F8F1DE',
+                            200: '#EEDDB8',
+                            300: '#DFC388',
+                            400: '#CDA359',
+                            500: '#B8863B',
+                            600: '#9C6D2B',
+                            700: '#7D5522',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 24px -4px rgba(15, 118, 110, 0.06), 0 2px 8px -2px rgba(28, 25, 23, 0.04)',
+                        'elevated': '0 14px 36px -8px rgba(15, 118, 110, 0.10), 0 4px 12px -4px rgba(28, 25, 23, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* خلفية هندسية ناعمة ومشرقة تناسب التصميم الفاتح */
+        .editorial-dots {
+            background-image: radial-gradient(rgba(15, 118, 110, 0.09) 1.25px, transparent 1.25px);
+            background-size: 26px 26px;
+        }
+        /* تأثير زجاجي ناعم للشريط العلوي والبطاقات */
+        .glass-light {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        /* حركة ارتفاع انسيابية للبطاقات */
+        .card-lift {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-4px);
+        }
+        /* حركة ظهور سلسة للنوافذ المنبثقة */
+        @keyframes modalPop {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-modal {
+            animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        /* تحسين مظهر شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F6F1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6D3CD;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0F766E;
+        }
+        /* خلفية هيرو عصرية بتدرجات عاجية وزمردية ناعمة */
+        .hero-editorial-bg {
+            background-color: #FDFCFA;
+            background-image:
+                radial-gradient(at 88% 12%, rgba(217, 242, 237, 0.72) 0px, transparent 52%),
+                radial-gradient(at 12% 84%, rgba(248, 241, 222, 0.85) 0px, transparent 50%),
+                radial-gradient(at 45% 45%, rgba(255, 255, 255, 0.9) 0px, transparent 60%);
+        }
+        /* دوران هادئ جداً للزخرفة الهندسية العربية في الخلفية */
+        @keyframes slowOrbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .arabic-star-spin {
+            animation: slowOrbit 95s linear infinite;
+        }
+        /* إطار قوس أندلسي عصري ناعم */
+        .andalusian-card {
+            border-radius: 2.25rem;
+            box-shadow: 0 24px 60px -15px rgba(15, 118, 110, 0.12), 0 8px 24px -8px rgba(184, 134, 59, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-ivory-100 text-stone-800 font-sans antialiased selection:bg-tealbrand-100 selection:text-tealbrand-900">
+
+    <!-- شريط تقدم القراءة العلوي -->
+    <div id="readingProgressBar" class="fixed top-0 right-0 h-[3px] bg-gradient-to-l from-tealbrand-600 via-tealbrand-500 to-gold-500 z-[60] transition-all duration-150" style="width: 0%;"></div>
+
+    <!-- شريط الاعتماد الطلابي الأنيق في رأس الصفحة -->
+    <div class="bg-white border-b border-ivory-300/80 text-stone-600 text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-tealbrand-50 text-tealbrand-600">
+                <i class="fa-solid fa-graduation-cap text-xs"></i>
+            </span>
+            <span>عمل الطالبان: <strong class="text-tealbrand-800 font-bold">أمير محمد</strong> و <strong class="text-tealbrand-800 font-bold">حسن أحمد</strong></span>
+            <span class="hidden sm:inline text-ivory-300">|</span>
+            <span class="hidden sm:inline text-gold-600 font-medium">موسوعة تفاعلية في علم العروض والقوافي</span>
+        </div>
+    </div>
+
+    <!-- شريط التنقل العلوي -->
+    <nav class="sticky top-0 z-50 glass-light border-b border-stone-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-tealbrand-600 to-tealbrand-700 flex items-center justify-center text-white shadow-soft group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-feather-pointed text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-poetry text-2xl font-bold tracking-wide text-tealbrand-900 block leading-none">ديوان العَروض</span>
+                        <span class="text-[11px] font-medium text-gold-600 tracking-wide">موسوعة الشعر العربي</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل للشاشات الكبيرة -->
+                <div class="hidden lg:flex items-center gap-1 bg-ivory-100/90 p-1.5 rounded-2xl border border-stone-200/70">
+                    <a href="#purposes" class="px-3.5 py-2 rounded-xl text-sm font-medium text-stone-600 hover:text-tealbrand-800 hover:bg-white transition-all">الأغراض</a>
+                    <a href="#pioneers" class="px-3.5 py-2 rounded-xl text-sm font-medium text-stone-600 hover:text-tealbrand-800 hover:bg-white transition-all">رواد الشعر</a>
+                    <a href="#meters" class="px-3.5 py-2 rounded-xl text-sm font-medium text-stone-600 hover:text-tealbrand-800 hover:bg-white transition-all">البحور الـ 16</a>
+                    <a href="#rhyme" class="px-3.5 py-2 rounded-xl text-sm font-medium text-stone-600 hover:text-tealbrand-800 hover:bg-white transition-all">القافية والمعجم</a>
+                    <a href="#rhetoric" class="px-3.5 py-2 rounded-xl text-sm font-medium text-stone-600 hover:text-tealbrand-800 hover:bg-white transition-all">البلاغة والأشكال</a>
+                    <a href="#quiz" class="px-3.5 py-2 rounded-xl text-sm font-medium text-stone-600 hover:text-tealbrand-800 hover:bg-white transition-all">تحدي العروض</a>
+                    <a href="#analyzer" class="px-3.5 py-2 rounded-xl text-sm font-medium text-stone-600 hover:text-tealbrand-800 hover:bg-white transition-all">الميزان</a>
+                </div>
+
+                <!-- أزرار التحكم -->
+                <div class="flex items-center gap-2.5">
+                    <button id="navFavoritesBtn" type="button" title="الأبيات المحفوظة" class="p-2.5 rounded-xl bg-ivory-100 hover:bg-gold-50 text-stone-600 hover:text-gold-600 border border-stone-200/70 transition-colors cursor-pointer relative">
+                        <i class="fa-regular fa-bookmark text-base"></i>
+                        <span id="navFavDot" class="hidden absolute -top-1 -left-1 w-2.5 h-2.5 rounded-full bg-gold-500 ring-2 ring-white"></span>
+                    </button>
+                    <a href="#analyzer" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold text-sm shadow-soft transition-all">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                        <span>اختبر بيتك</span>
+                    </a>
+                    <button id="mobileMenuBtn" aria-label="فتح القائمة" class="lg:hidden p-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-stone-700 border border-stone-200/70 cursor-pointer">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للهواتف -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-stone-200 px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
+            <a href="#purposes" class="block px-4 py-2.5 rounded-xl hover:bg-ivory-100 text-stone-700 font-medium">أغراض الشعر</a>
+            <a href="#pioneers" class="block px-4 py-2.5 rounded-xl hover:bg-ivory-100 text-stone-700 font-medium">رواد الشعر (القديم والحديث)</a>
+            <a href="#meters" class="block px-4 py-2.5 rounded-xl hover:bg-ivory-100 text-stone-700 font-medium">البحور الستة عشر</a>
+            <a href="#rhyme" class="block px-4 py-2.5 rounded-xl hover:bg-ivory-100 text-stone-700 font-medium">القافية ومُعجم الشعراء</a>
+            <a href="#rhetoric" class="block px-4 py-2.5 rounded-xl hover:bg-ivory-100 text-stone-700 font-medium">أركان القصيدة وبلاغتها</a>
+            <a href="#quiz" class="block px-4 py-2.5 rounded-xl hover:bg-ivory-100 text-stone-700 font-medium">الاختبار العروضي التفاعلي</a>
+            <a href="#analyzer" class="block px-4 py-2.5 rounded-xl bg-tealbrand-50 text-tealbrand-800 font-bold">الميزان العروضي التفاعلي</a>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي (Hero Section) بتصميم تحريري عصري وطابع عربي فريد -->
+    <header class="relative overflow-hidden hero-editorial-bg border-b border-stone-200/80">
+        <!-- زخرفة نجمة ثمانية عربية (ربع الحزب) شفافة وعصرية في الخلفية -->
+        <div class="pointer-events-none absolute -left-32 top-1/2 -translate-y-1/2 w-[540px] h-[540px] opacity-[0.055] text-tealbrand-800 hidden md:block">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full arabic-star-spin">
+                <rect x="35" y="35" width="130" height="130" stroke="currentColor" stroke-width="1.2"/>
+                <rect x="35" y="35" width="130" height="130" transform="rotate(45 100 100)" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="100" cy="100" r="82" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4"/>
+                <circle cx="100" cy="100" r="46" stroke="currentColor" stroke-width="1"/>
+                <rect x="65" y="65" width="70" height="70" transform="rotate(22.5 100 100)" stroke="currentColor" stroke-width="0.8"/>
+            </svg>
+        </div>
+
+        <!-- شبكة خطوط معمارية ناعمة -->
+        <div class="pointer-events-none absolute inset-0 editorial-dots opacity-60"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+                <!-- العمود الأيمن: العنوان التحريري والهوية العربية وأزرار الانطلاق -->
+                <div class="lg:col-span-7 text-right">
+                    <!-- شارة تحريرية راقية -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-gold-200/90 text-gold-700 text-xs sm:text-sm font-bold mb-6 shadow-soft">
+                        <span class="w-2 h-2 rounded-full bg-tealbrand-600"></span>
+                        <span>ديوان العرب وموسيقى الكلام</span>
+                        <span class="text-gold-300">✦</span>
+                        <span class="text-tealbrand-700">موسوعة تفاعلية</span>
+                    </div>
+
+                    <!-- العنوان الرئيسي بتباين خطي عربي عصري -->
+                    <h1 class="mb-6">
+                        <span class="font-calligraphy block text-5xl sm:text-6xl xl:text-7xl font-bold text-tealbrand-900 leading-[1.35]">
+                            الشِّعرُ ديوانُ العَرَبِ
+                        </span>
+                        <span class="font-poetry block text-3xl sm:text-4xl xl:text-5xl font-bold text-stone-800 mt-2 leading-snug">
+                            وَتُرجُمانُ
+                            <span class="relative inline-block text-tealbrand-700">
+                                وَجدانِها
+                                <svg class="absolute -bottom-2 right-0 w-full h-3 text-gold-400/80" viewBox="0 0 180 14" fill="none" preserveAspectRatio="none">
+                                    <path d="M2 10.5C48 2.5 128 2 178 9.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                            وَميزانُ بَيانِها
+                        </span>
+                    </h1>
+
+                    <p class="max-w-xl text-stone-600 text-base sm:text-lg leading-relaxed mb-8">
+                        رحلة بصرية ومعرفية في جماليات الشعر العربي؛ تجمع بين أغراضه الأصيلة، وأعلامه عبر العصور، وبحور الخليل بن أحمد الفراهيدي الستة عشر، مع مختبر عروضي فوري ومُعجم للقوافي.
+                    </p>
+
+                    <!-- أزرار الإجراء الرئيسية -->
+                    <div class="flex flex-wrap items-center gap-3.5 mb-10">
+                        <a href="#analyzer" class="px-7 py-3.5 rounded-2xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold text-sm sm:text-base shadow-elevated transition-all inline-flex items-center gap-2.5 group">
+                            <i class="fa-solid fa-wand-magic-sparkles text-gold-200"></i>
+                            <span>جرّب المختبر العروضي</span>
+                            <i class="fa-solid fa-arrow-left text-xs transition-transform group-hover:-translate-x-1"></i>
+                        </a>
+                        <a href="#meters" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-ivory-50 text-tealbrand-900 border border-stone-200/90 hover:border-tealbrand-300 font-bold text-sm sm:text-base shadow-soft transition-all inline-flex items-center gap-2.5">
+                            <i class="fa-solid fa-compass text-gold-600"></i>
+                            <span>البحور الستة عشر</span>
+                        </a>
+                        <a href="#pioneers" class="px-4 py-3 text-stone-600 hover:text-tealbrand-800 font-bold text-sm transition-colors inline-flex items-center gap-1.5">
+                            <span>رواد الشعر</span>
+                            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                        </a>
+                    </div>
+
+                    <!-- شريط أرقام تحريري أنيق بفواصل دقيقة -->
+                    <div class="pt-7 border-t border-stone-200/80 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-xl">
+                        <div>
+                            <span class="font-poetry text-3xl font-bold text-tealbrand-800 block leading-none">16</span>
+                            <span class="text-xs text-stone-500 font-medium mt-1.5 block">بحراً عروضياً</span>
+                        </div>
+                        <div class="sm:border-r sm:border-stone-200/80 sm:pr-5">
+                            <span class="font-poetry text-3xl font-bold text-gold-600 block leading-none">15</span>
+                            <span class="text-xs text-stone-500 font-medium mt-1.5 block">شاعراً رائداً</span>
+                        </div>
+                        <div class="sm:border-r sm:border-stone-200/80 sm:pr-5">
+                            <span class="font-poetry text-3xl font-bold text-tealbrand-800 block leading-none">8</span>
+                            <span class="text-xs text-stone-500 font-medium mt-1.5 block">أغراض شعرية</span>
+                        </div>
+                        <div class="sm:border-r sm:border-stone-200/80 sm:pr-5">
+                            <span class="font-poetry text-3xl font-bold text-gold-600 block leading-none">4</span>
+                            <span class="text-xs text-stone-500 font-medium mt-1.5 block">أدوات تفاعلية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: منصة عرض البيت المختار بطابع مخطوطة أندلسية عصرية -->
+                <div class="lg:col-span-5 relative">
+                    <!-- إطار هندسي خلفي مائل بلطف لإضافة عمق معماري -->
+                    <div class="pointer-events-none absolute -inset-3 rounded-[2.5rem] border border-gold-300/60 bg-gradient-to-br from-gold-50/60 via-transparent to-tealbrand-50/70 -rotate-2 hidden sm:block"></div>
+
+                    <!-- البطاقة الرئيسية للمختارات الشعرية -->
+                    <div class="relative bg-white/95 backdrop-blur-md border border-stone-200/90 andalusian-card p-6 sm:p-8 card-lift overflow-hidden">
+                        <!-- قوس زخرفي علوي ناعم مستوحى من العمارة العربية -->
+                        <div class="flex items-center justify-between gap-2 pb-5 mb-6 border-b border-ivory-200">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-xl bg-tealbrand-50 border border-tealbrand-100 text-tealbrand-700 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-feather-pointed"></i>
+                                </span>
+                                <div>
+                                    <span class="text-[11px] text-stone-400 block leading-none mb-1">مختارات الديوان</span>
+                                    <span id="quoteMeterBadge" class="text-xs font-bold text-tealbrand-800">البحر البسيط</span>
+                                </div>
+                            </div>
+                            <button id="nextQuoteBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ivory-100 hover:bg-tealbrand-600 text-stone-700 hover:text-white text-xs font-bold transition-all cursor-pointer">
+                                <i class="fa-solid fa-rotate text-[11px]"></i>
+                                <span>بيت آخر</span>
+                            </button>
+                        </div>
+
+                        <!-- مساحة البيت الشعري مع قوس زخرفي رقيق -->
+                        <div class="relative py-5 px-4 sm:px-5 rounded-3xl bg-gradient-to-b from-ivory-50 to-white border border-ivory-200/90 text-center mb-6">
+                            <!-- حلية زخرفية علوية -->
+                            <div class="flex items-center justify-center gap-2 text-gold-400 text-xs mb-3">
+                                <span class="w-8 h-[1px] bg-gold-200"></span>
+                                <span>✦</span>
+                                <span class="w-8 h-[1px] bg-gold-200"></span>
+                            </div>
+
+                            <div id="quoteText" class="font-poetry text-2xl sm:text-[1.75rem] text-stone-900 leading-[2.1] mb-4">
+                                <p>الخَيلُ وَاللَيلُ وَالبَيداءُ تَعرِفُني</p>
+                                <p class="text-tealbrand-700">وَالسَيفُ وَالرُمحُ وَالقِرطاسُ وَالقَلَمُ</p>
+                            </div>
+
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-stone-200/80 text-xs text-stone-600 font-medium">
+                                <i class="fa-solid fa-pen-nib text-gold-500 text-[10px]"></i>
+                                <span id="quoteAuthor">أبو الطيب المتنبي (غرض الفخر)</span>
+                            </div>
+                        </div>
+
+                        <!-- شريط أدوات البطاقة السفلي -->
+                        <div class="grid grid-cols-3 gap-2">
+                            <button id="saveFavoriteQuoteBtn" type="button" title="حفظ في المفضلة" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-ivory-100 hover:bg-rose-50 text-stone-600 hover:text-rose-600 border border-stone-200/70 text-xs font-bold transition-colors cursor-pointer">
+                                <i id="favQuoteIcon" class="fa-regular fa-heart"></i>
+                                <span id="favCountLabel" class="truncate">المفضلة (0)</span>
+                            </button>
+                            <button id="openFavoritesModalBtn" type="button" title="عرض الأبيات المحفوظة" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-700 border border-gold-200/70 text-xs font-bold transition-colors cursor-pointer">
+                                <i class="fa-solid fa-bookmark"></i>
+                                <span>المحفوظات</span>
+                            </button>
+                            <button id="designHeroCardBtn" type="button" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-tealbrand-50 hover:bg-tealbrand-600 text-tealbrand-800 hover:text-white border border-tealbrand-100 text-xs font-bold transition-colors cursor-pointer">
+                                <i class="fa-solid fa-palette"></i>
+                                <span>صمّم بطاقة</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة عائمة صغيرة لإبراز الجانب العروضي التفاعلي -->
+                    <a href="#quiz" class="hidden sm:inline-flex items-center gap-3 absolute -bottom-5 -right-4 bg-white border border-stone-200/90 rounded-2xl px-4 py-2.5 shadow-elevated hover:border-tealbrand-300 transition-all card-lift">
+                        <span class="w-9 h-9 rounded-xl bg-gold-50 border border-gold-200 text-gold-600 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-trophy"></i>
+                        </span>
+                        <div class="text-right">
+                            <span class="text-[11px] text-stone-400 block leading-none mb-1">اختبر ذائقتك</span>
+                            <span class="text-xs font-bold text-tealbrand-900">تحدي البحور والأغراض</span>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الأول: أغراض الشعر العربي -->
+    <section id="purposes" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-gold-50 border border-gold-200 text-gold-700 font-bold text-xs tracking-wide mb-3">فنون القول ومقاصده</span>
+            <h2 class="font-poetry text-3xl sm:text-5xl font-bold mb-4 text-tealbrand-900">أغراض الشعر العربي</h2>
+            <p class="text-stone-600 leading-relaxed">تنوعت أغراض الشعر العربي بتنوع تجارب الإنسان العربي ومواقفه في الحياة، بين الفخر والحكمة والغزل والرثاء.</p>
+        </div>
+
+        <!-- أزرار تصفية الأغراض -->
+        <div id="purposeFilters" class="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-10"></div>
+
+        <!-- شبكة بطاقات الأغراض -->
+        <div id="purposesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- القسم الثاني: رواد الشعر العربي عبر العصور -->
+    <section id="pioneers" class="py-20 bg-white border-y border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-tealbrand-50 border border-tealbrand-100 text-tealbrand-700 font-bold text-xs tracking-wide mb-3">من المعلقات إلى الحداثة</span>
+                <h2 class="font-poetry text-3xl sm:text-5xl font-bold mb-4 text-tealbrand-900">رواد الشعر العربي عبر العصور</h2>
+                <p class="text-stone-600 leading-relaxed">تعرّف على فحول الشعراء في العصور القديمة وأعلام النهضة والتجديد في العصر الحديث.</p>
+            </div>
+
+            <!-- أزرار تصفية العصور الأدبية -->
+            <div id="eraFilters" class="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-10"></div>
+
+            <!-- شبكة بطاقات رواد الشعر -->
+            <div id="pioneersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- القسم الثالث: البحور الشعرية الستة عشر -->
+    <section id="meters" class="py-20 bg-ivory-100 border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold-50 border border-gold-200 text-gold-700 font-bold text-xs mb-3">ميزان الشعر وموسيقاه</span>
+                    <h2 class="font-poetry text-3xl sm:text-5xl font-bold text-tealbrand-900">البحور الشعرية الستة عشر</h2>
+                    <p class="text-stone-600 mt-2.5 max-w-2xl leading-relaxed">وضع الخليل بن أحمد الفراهيدي 15 بحراً وزاد تلميذه الأخفش بحر «المتدارك» ليصبح عددها ستة عشر بحراً.</p>
+                </div>
+
+                <!-- شريط البحث في البحور -->
+                <div class="relative w-full md:w-80">
+                    <input type="text" id="meterSearch" placeholder="ابحث عن بحر (مثل: الطويل، الكامل)..." class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-stone-200 text-sm text-stone-800 placeholder:text-stone-400 shadow-soft focus:outline-none focus:border-tealbrand-500 focus:ring-2 focus:ring-tealbrand-100 transition-all">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-stone-400"></i>
+                </div>
+            </div>
+
+            <!-- شبكة البحور الشعرية -->
+            <div id="metersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- القسم الرابع: علم القافية ومُعجم القوافي -->
+    <section id="rhyme" class="py-20 bg-white border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-tealbrand-50 border border-tealbrand-100 text-tealbrand-700 font-bold text-xs mb-3">جرس القصيدة وخاتمة أبياتها</span>
+                <h2 class="font-poetry text-3xl sm:text-5xl font-bold mb-4 text-tealbrand-900">أركان القافية ومُعجم الشعراء</h2>
+                <p class="text-stone-600 leading-relaxed">القافية هي مجموعة الأصوات من آخر ساكن في البيت إلى أول ساكن يليه مع المتحرك الذي قبل الساكن الأول.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+                <!-- حروف القافية الستة -->
+                <div class="lg:col-span-7 bg-ivory-50 rounded-3xl p-6 sm:p-8 border border-stone-200/80 shadow-soft">
+                    <h3 class="font-bold text-xl mb-6 flex items-center gap-2.5 text-tealbrand-800">
+                        <span class="w-9 h-9 rounded-xl bg-tealbrand-100 text-tealbrand-700 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-music"></i>
+                        </span>
+                        <span>حروف القافية الستة</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="rhymeLettersList"></div>
+                </div>
+
+                <!-- عيوب القافية الشهيرة بتصميم فاتح راقٍ -->
+                <div class="lg:col-span-5">
+                    <div class="bg-gradient-to-br from-gold-50 via-white to-tealbrand-50/50 rounded-3xl p-6 sm:p-8 border border-gold-200/80 shadow-soft">
+                        <h3 class="font-bold text-xl mb-5 text-tealbrand-900 flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </span>
+                            <span>عيوب القافية الشهيرة</span>
+                        </h3>
+                        <ul class="space-y-4 text-sm">
+                            <li class="p-3.5 rounded-2xl bg-white/90 border border-stone-200/70">
+                                <strong class="text-tealbrand-800 block mb-1">الإقواء:</strong>
+                                <span class="text-stone-600 leading-relaxed">اختلاف حركة الروي المطلق بين الضم والكسر في القصيدة الواحدة.</span>
+                            </li>
+                            <li class="p-3.5 rounded-2xl bg-white/90 border border-stone-200/70">
+                                <strong class="text-tealbrand-800 block mb-1">الإيطاء:</strong>
+                                <span class="text-stone-600 leading-relaxed">تكرار كلمة القافية بلفظها ومعناها قبل مرور سبعة أبيات.</span>
+                            </li>
+                            <li class="p-3.5 rounded-2xl bg-white/90 border border-stone-200/70">
+                                <strong class="text-tealbrand-800 block mb-1">السناد:</strong>
+                                <span class="text-stone-600 leading-relaxed">اختلاف ما يراعى قبل الروي من الحروف والحركات (كسناد الردف أو التأسيس).</span>
+                            </li>
+                            <li class="p-3.5 rounded-2xl bg-white/90 border border-stone-200/70">
+                                <strong class="text-tealbrand-800 block mb-1">التضمين:</strong>
+                                <span class="text-stone-600 leading-relaxed">تعلق قافية البيت الأول بالبيت الذي يليه بحيث لا يتم المعنى إلا به.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أداة مُعجم القوافي الفوري -->
+            <div class="bg-ivory-50 rounded-3xl p-6 sm:p-8 border border-stone-200/90 shadow-soft">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-6">
+                    <div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-gold-100 text-gold-700">أداة مساعدة للشعراء</span>
+                        <h3 class="font-poetry text-2xl sm:text-3xl font-bold mt-2 text-tealbrand-900">مُعجم القوافي الفوري</h3>
+                        <p class="text-sm text-stone-600 mt-1">اختر حرف الرَّوِيّ أو اكتب نهاية الكلمة للحصول على كلمات مقفاة تساعدك في نظم أبياتك.</p>
+                    </div>
+                    <div class="flex gap-2 w-full md:w-auto">
+                        <input type="text" id="rhymeSearchInput" placeholder="اكتب نهاية القافية (مثال: ام، ير، ار)..." class="w-full md:w-72 px-4 py-3 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-tealbrand-500 focus:ring-2 focus:ring-tealbrand-100">
+                        <button id="rhymeSearchBtn" type="button" class="px-6 py-3 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold text-sm shrink-0 shadow-sm transition-colors cursor-pointer">ابحث</button>
+                    </div>
+                </div>
+
+                <!-- أزرار روي سريعة -->
+                <div class="flex flex-wrap items-center gap-2 mb-5">
+                    <span class="text-xs text-stone-500 font-medium ml-1">قوافٍ شائعة:</span>
+                    <button type="button" onclick="searchRhymeDict('ام')" class="text-xs px-3.5 py-1.5 rounded-xl bg-white border border-stone-200 hover:border-tealbrand-500 hover:text-tealbrand-700 font-bold transition-all cursor-pointer">ـام (سلام)</button>
+                    <button type="button" onclick="searchRhymeDict('ير')" class="text-xs px-3.5 py-1.5 rounded-xl bg-white border border-stone-200 hover:border-tealbrand-500 hover:text-tealbrand-700 font-bold transition-all cursor-pointer">ـير (قدير)</button>
+                    <button type="button" onclick="searchRhymeDict('ار')" class="text-xs px-3.5 py-1.5 rounded-xl bg-white border border-stone-200 hover:border-tealbrand-500 hover:text-tealbrand-700 font-bold transition-all cursor-pointer">ـار (نهار)</button>
+                    <button type="button" onclick="searchRhymeDict('ون')" class="text-xs px-3.5 py-1.5 rounded-xl bg-white border border-stone-200 hover:border-tealbrand-500 hover:text-tealbrand-700 font-bold transition-all cursor-pointer">ـون (عيون)</button>
+                    <button type="button" onclick="searchRhymeDict('ال')" class="text-xs px-3.5 py-1.5 rounded-xl bg-white border border-stone-200 hover:border-tealbrand-500 hover:text-tealbrand-700 font-bold transition-all cursor-pointer">ـال (جمال)</button>
+                    <button type="button" onclick="searchRhymeDict('يب')" class="text-xs px-3.5 py-1.5 rounded-xl bg-white border border-stone-200 hover:border-tealbrand-500 hover:text-tealbrand-700 font-bold transition-all cursor-pointer">ـيب (حبيب)</button>
+                </div>
+
+                <div id="rhymeDictResults" class="flex flex-wrap gap-2.5 p-5 rounded-2xl bg-white border border-stone-200/80 min-h-[76px] items-center"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم الخامس: أركان القصيدة وبلاغتها وأشكال تطورها -->
+    <section id="rhetoric" class="py-20 bg-ivory-100 border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-gold-50 border border-gold-200 text-gold-700 font-bold text-xs mb-3">أسرار الجمال الأدبي</span>
+                <h2 class="font-poetry text-3xl sm:text-5xl font-bold mb-4 text-tealbrand-900">بناء القصيدة وبلاغتها وأشكالها</h2>
+                <p class="text-stone-600 leading-relaxed">مفاتيح التذوق الأدبي من هيكل القصيدة العمودية والصور البلاغية إلى تطور أشكال الشعر العربي.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- أركان بناء القصيدة العمودية -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/80 shadow-soft">
+                    <h3 class="font-poetry text-2xl font-bold text-tealbrand-900 mb-6 flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-tealbrand-50 text-tealbrand-700 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-landmark"></i>
+                        </span>
+                        <span>أركان بناء القصيدة العمودية</span>
+                    </h3>
+                    <div class="space-y-3.5">
+                        <div class="p-4 rounded-2xl bg-ivory-50 border border-stone-200/60">
+                            <h4 class="font-bold text-sm text-tealbrand-800">1. المَطْلَع والتَّصْريع</h4>
+                            <p class="text-xs text-stone-600 mt-1 leading-relaxed">أول بيت في القصيدة، ويُستحسن فيه «التصريع» وهو اتفاق عروض الصدر مع ضرب العجز في الوزن والقافية (مثل: منازلِ / فحوملِ).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-ivory-50 border border-stone-200/60">
+                            <h4 class="font-bold text-sm text-tealbrand-800">2. حُسْن التَّخَلُّص</h4>
+                            <p class="text-xs text-stone-600 mt-1 leading-relaxed">انتقال الشاعر بلطف وبراعة من مقدمة القصيدة (كالغزل أو الوقوف على الأطلال) إلى الغرض الأساسي دون أن يشعر السامع بانقطاع.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-ivory-50 border border-stone-200/60">
+                            <h4 class="font-bold text-sm text-tealbrand-800">3. بَيْتُ القَصيد</h4>
+                            <p class="text-xs text-stone-600 mt-1 leading-relaxed">أجمل بيت في القصيدة وأكثرها حكمة وبلاغة وتأثيراً، والذي يعلق في أذهان الناس ويرددونه.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-ivory-50 border border-stone-200/60">
+                            <h4 class="font-bold text-sm text-tealbrand-800">4. حُسْن الخِتام</h4>
+                            <p class="text-xs text-stone-600 mt-1 leading-relaxed">آخر بيت في القصيدة، ويحرص الشعراء على أن يكون جامعاً للمعنى مؤذناً بانتهاء الكلام بأجمل صورة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أبرز الصور البلاغية والمحسنات -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/80 shadow-soft">
+                    <h3 class="font-poetry text-2xl font-bold text-tealbrand-900 mb-6 flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-gold-50 text-gold-600 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-gem"></i>
+                        </span>
+                        <span>أبرز الصور البلاغية والمحسنات</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-ivory-50 border border-stone-200/60 border-r-4 border-r-gold-500">
+                            <h4 class="font-bold text-sm text-stone-900 mb-1">التَّشبيه</h4>
+                            <p class="text-xs text-stone-600 mb-2.5 leading-relaxed">عقد مقارنة بين شيئين اشتركا في صفة.</p>
+                            <p class="font-poetry text-base text-tealbrand-700 font-bold">«أنتَ كاللّيثِ في الشجاعةِ»</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-ivory-50 border border-stone-200/60 border-r-4 border-r-tealbrand-600">
+                            <h4 class="font-bold text-sm text-stone-900 mb-1">الاستِعارة</h4>
+                            <p class="text-xs text-stone-600 mb-2.5 leading-relaxed">تشبيه بليغ حُذف أحد طرفيه (المشبه أو المشبه به).</p>
+                            <p class="font-poetry text-base text-tealbrand-700 font-bold">«وإذا المنيّةُ أنشبت أظفارَها»</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-ivory-50 border border-stone-200/60 border-r-4 border-r-amber-500">
+                            <h4 class="font-bold text-sm text-stone-900 mb-1">الطِّباق والمقابلة</h4>
+                            <p class="text-xs text-stone-600 mb-2.5 leading-relaxed">الجمع بين الكلمة وضدها لتوضيح المعنى.</p>
+                            <p class="font-poetry text-base text-tealbrand-700 font-bold">«تُعِزُّ مَن تشاء وتُذِلُّ مَن تشاء»</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-ivory-50 border border-stone-200/60 border-r-4 border-r-sky-500">
+                            <h4 class="font-bold text-sm text-stone-900 mb-1">الجِناس</h4>
+                            <p class="text-xs text-stone-600 mb-2.5 leading-relaxed">تشابه لفظين في النطق واختلافهما في المعنى.</p>
+                            <p class="font-poetry text-base text-tealbrand-700 font-bold">«فدارِهِم ما دمتَ في دارِهِم»</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مقارنة بين أشكال الشعر العربي الثلاثة -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/80 shadow-soft">
+                <h3 class="font-poetry text-2xl sm:text-3xl font-bold text-center text-tealbrand-900 mb-8">تطور شكل القصيدة العربية</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- الشعر العمودي -->
+                    <div class="p-6 rounded-2xl bg-tealbrand-50/70 border border-tealbrand-200/70 flex flex-col justify-between card-lift">
+                        <div>
+                            <span class="text-xs px-3 py-1 rounded-full bg-white text-tealbrand-700 border border-tealbrand-100 font-bold">الأصل التاريخي</span>
+                            <h4 class="font-poetry text-2xl font-bold mt-3.5 mb-2.5 text-tealbrand-900">الشِّعر العَمودي</h4>
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">يقوم على وحدة البيت ذي الشطرين المتساويين (الصدر والعجز)، ويلتزم ببحر عروضي واحد وقافية موحدة ورويّ واحد من مطلع القصيدة إلى ختامها.</p>
+                        </div>
+                        <div class="text-xs font-bold text-tealbrand-700 border-t border-tealbrand-200/60 pt-3">رواده: امرؤ القيس، المتنبي، أحمد شوقي</div>
+                    </div>
+
+                    <!-- الموشحات الأندلسية -->
+                    <div class="p-6 rounded-2xl bg-gold-50/70 border border-gold-200/70 flex flex-col justify-between card-lift">
+                        <div>
+                            <span class="text-xs px-3 py-1 rounded-full bg-white text-gold-700 border border-gold-200 font-bold">التجديد الموسيقي</span>
+                            <h4 class="font-poetry text-2xl font-bold mt-3.5 mb-2.5 text-tealbrand-900">المُوشَّحات الأندلسية</h4>
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">فن شعري نشأ في الأندلس ليناسب الغناء والموسيقى؛ يتألف من «مطلع» و«أدوار» و«أقفال» تتنوع فيها القوافي والأوزان بنظام هندسي بديع.</p>
+                        </div>
+                        <div class="text-xs font-bold text-gold-700 border-t border-gold-200/60 pt-3">رواده: لسان الدين بن الخطيب، ابن زهر</div>
+                    </div>
+
+                    <!-- شعر التفعيلة -->
+                    <div class="p-6 rounded-2xl bg-ivory-50 border border-stone-200/80 flex flex-col justify-between card-lift">
+                        <div>
+                            <span class="text-xs px-3 py-1 rounded-full bg-white text-stone-700 border border-stone-200 font-bold">العصر الحديث</span>
+                            <h4 class="font-poetry text-2xl font-bold mt-3.5 mb-2.5 text-tealbrand-900">شِعر التَّفْعيلة (الحُرّ)</h4>
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">ظهر في منتصف القرن العشرين؛ يعتمد على «التفعيلة الواحدة» كوحدة موسيقية تتكرر دون التقيد بعدد ثابت في السطر الشعري، مع التحرر من القافية الموحدة.</p>
+                        </div>
+                        <div class="text-xs font-bold text-stone-600 border-t border-stone-200 pt-3">رواده: نازك الملائكة، السياب، محمود درويش</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم السادس: الاختبار العروضي التفاعلي -->
+    <section id="quiz" class="py-20 bg-white border-b border-stone-200/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-tealbrand-50 border border-tealbrand-100 text-tealbrand-700 font-bold text-xs mb-3">اختبر ذائقتك ومعرفتك</span>
+                <h2 class="font-poetry text-3xl sm:text-5xl font-bold mb-3 text-tealbrand-900">تحدي العَروض والأغراض</h2>
+                <p class="text-stone-600 text-sm sm:text-base">اقرأ البيت الشعري واختر الإجابة الصحيحة واجمع النقاط!</p>
+            </div>
+
+            <div class="bg-ivory-50 rounded-3xl p-6 sm:p-10 border border-stone-200/90 shadow-elevated">
+                <div class="flex justify-between items-center mb-6 pb-4 border-b border-stone-200/80">
+                    <span id="quizProgress" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700">السؤال 1 من 6</span>
+                    <div class="flex items-center gap-2 text-sm font-bold text-tealbrand-800 bg-white px-4 py-1.5 rounded-full border border-stone-200">
+                        <i class="fa-solid fa-trophy text-gold-500"></i>
+                        <span>النقاط: <span id="quizScore">0</span></span>
+                    </div>
+                </div>
+
+                <div id="quizBody">
+                    <p id="quizQuestionText" class="text-sm sm:text-base font-bold text-gold-700 mb-4 text-center"></p>
+                    <div class="bg-white border border-tealbrand-100 rounded-2xl p-6 sm:p-7 text-center mb-6 shadow-soft">
+                        <p id="quizVerseSadr" class="font-poetry text-2xl sm:text-3xl text-stone-900 mb-2"></p>
+                        <p id="quizVerseAjuz" class="font-poetry text-2xl sm:text-3xl text-tealbrand-700"></p>
+                    </div>
+
+                    <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
+
+                    <div id="quizFeedback" class="hidden p-4 rounded-2xl text-sm font-bold text-center mb-4"></div>
+
+                    <div class="flex justify-end">
+                        <button id="nextQuizBtn" class="hidden px-6 py-3 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold text-sm shadow-soft transition-all cursor-pointer">
+                            السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم السابع: المختبر العروضي ومحلل القافية التفاعلي -->
+    <section id="analyzer" class="py-20 bg-gradient-to-b from-ivory-100 via-tealbrand-50/40 to-ivory-100 editorial-dots">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-tealbrand-200 text-tealbrand-700 text-xs font-bold shadow-sm mb-3">أداة تفاعلية للشعراء والدارسين</span>
+                <h2 class="font-poetry text-3xl sm:text-5xl font-bold mb-4 text-tealbrand-900">المُختبر العَروضي ومُحلّل القافية</h2>
+                <p class="text-stone-600 text-sm sm:text-base leading-relaxed">أدخل شطري البيت الشعري (يفضل بالتشكيل للحصول على أدق نتيجة) ليقوم النظام بتحويله إلى كتابة عروضية وتقطيعه إلى حركات وسكنات وتحديد حرف الروي.</p>
+            </div>
+
+            <div class="bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-10 shadow-elevated">
+                <!-- أمثلة جاهزة للتجربة السريعة -->
+                <div class="flex flex-wrap items-center gap-2 mb-6 pb-5 border-b border-ivory-200">
+                    <span class="text-xs text-tealbrand-800 font-bold ml-1">جرّب مثالاً جاهزاً:</span>
+                    <button type="button" class="sample-verse-btn text-xs px-3.5 py-1.5 rounded-xl bg-ivory-100 hover:bg-tealbrand-600 text-stone-700 hover:text-white border border-stone-200/80 font-medium transition-colors cursor-pointer" data-sadr="قِفا نَبكِ مِن ذِكرى حَبيبٍ وَمَنزِلِ" data-ajuz="بِسِقطِ اللِوى بَينَ الدَخولِ فَحَومَلِ">معلقة امرئ القيس</button>
+                    <button type="button" class="sample-verse-btn text-xs px-3.5 py-1.5 rounded-xl bg-ivory-100 hover:bg-tealbrand-600 text-stone-700 hover:text-white border border-stone-200/80 font-medium transition-colors cursor-pointer" data-sadr="أَلا لَيتَ الشَبابَ يَعودُ يَوماً" data-ajuz="فَأُخبِرَهُ بِما فَعَلَ المَشيبُ">أبو العتاهية</button>
+                    <button type="button" class="sample-verse-btn text-xs px-3.5 py-1.5 rounded-xl bg-ivory-100 hover:bg-tealbrand-600 text-stone-700 hover:text-white border border-stone-200/80 font-medium transition-colors cursor-pointer" data-sadr="إِذا الشَعبُ يَوماً أَرادَ الحَياةَ" data-ajuz="فَلا بُدَّ أَن يَستَجيبَ القَدَر">أبو القاسم الشابي</button>
+                </div>
+
+                <!-- حقول إدخال الصدر والعجز -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label for="sadrInput" class="block text-xs text-tealbrand-800 mb-2 font-bold">صَدْرُ البَيْت (الشطر الأول)</label>
+                        <input type="text" id="sadrInput" value="قِفا نَبكِ مِن ذِكرى حَبيبٍ وَمَنزِلِ" placeholder="اكتب صدر البيت هنا..." class="w-full px-4 py-3.5 rounded-2xl bg-ivory-50 border border-stone-200 text-stone-900 font-poetry text-xl focus:outline-none focus:bg-white focus:border-tealbrand-500 focus:ring-2 focus:ring-tealbrand-100 transition-all">
+                    </div>
+                    <div>
+                        <label for="ajuzInput" class="block text-xs text-tealbrand-800 mb-2 font-bold">عَجُزُ البَيْت (الشطر الثاني)</label>
+                        <input type="text" id="ajuzInput" value="بِسِقطِ اللِوى بَينَ الدَخولِ فَحَومَلِ" placeholder="اكتب عجز البيت هنا..." class="w-full px-4 py-3.5 rounded-2xl bg-ivory-50 border border-stone-200 text-stone-900 font-poetry text-xl focus:outline-none focus:bg-white focus:border-tealbrand-500 focus:ring-2 focus:ring-tealbrand-100 transition-all">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 mb-8">
+                    <button id="analyzeBtn" type="button" class="px-8 py-3.5 rounded-2xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold shadow-soft transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>قطّع البيت وحلّل القافية</span>
+                    </button>
+                    <button id="clearBtn" type="button" class="px-5 py-3.5 rounded-2xl bg-ivory-100 hover:bg-ivory-200 text-stone-700 border border-stone-200 font-medium transition-all cursor-pointer">
+                        مسح الحقول
+                    </button>
+                </div>
+
+                <!-- نتائج التحليل العروضي -->
+                <div id="analysisResult" class="space-y-6 border-t border-ivory-200 pt-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- تحليل الصدر -->
+                        <div class="bg-ivory-50 rounded-2xl p-5 border border-stone-200/80">
+                            <span class="text-xs text-tealbrand-700 font-bold block mb-2">الكتابة العروضية للصَّدر:</span>
+                            <p id="sadrArudText" class="font-poetry text-xl text-stone-900 mb-4 leading-relaxed"></p>
+                            <span class="text-xs text-stone-500 block mb-1.5">الرموز العروضية ( / متحرك ، 0 ساكن ):</span>
+                            <p id="sadrSymbols" class="font-mono text-base sm:text-lg tracking-widest text-tealbrand-700 bg-white border border-stone-200/80 p-3.5 rounded-xl overflow-x-auto" dir="ltr"></p>
+                        </div>
+
+                        <!-- تحليل العجز -->
+                        <div class="bg-ivory-50 rounded-2xl p-5 border border-stone-200/80">
+                            <span class="text-xs text-tealbrand-700 font-bold block mb-2">الكتابة العروضية للعَجُز:</span>
+                            <p id="ajuzArudText" class="font-poetry text-xl text-stone-900 mb-4 leading-relaxed"></p>
+                            <span class="text-xs text-stone-500 block mb-1.5">الرموز العروضية ( / متحرك ، 0 ساكن ):</span>
+                            <p id="ajuzSymbols" class="font-mono text-base sm:text-lg tracking-widest text-tealbrand-700 bg-white border border-stone-200/80 p-3.5 rounded-xl overflow-x-auto" dir="ltr"></p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة تحليل القافية والروي -->
+                    <div class="bg-gradient-to-l from-tealbrand-50 via-white to-gold-50/70 border border-tealbrand-200/70 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs text-tealbrand-700 font-bold block">تحليل القافية والروي:</span>
+                            <p id="rhymeAnalysisText" class="text-base font-bold text-stone-900 mt-1"></p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="designAnalyzerCardBtn" type="button" class="px-4 py-2.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer">
+                                <i class="fa-solid fa-palette"></i>
+                                <span>صمّم بطاقة للبيت</span>
+                            </button>
+                            <button id="copyResultBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white hover:bg-ivory-100 text-stone-700 border border-stone-200 text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>نسخ النتيجة</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة منبثقة (Modal) بتصميم فاتح عصري -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/40 backdrop-blur-sm p-4">
+        <div class="bg-white border border-stone-200 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative animate-modal max-h-[90vh] overflow-y-auto">
+            <button id="closeModalBtn" aria-label="إغلاق" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-ivory-100 hover:bg-ivory-200 flex items-center justify-center text-stone-500 hover:text-stone-900 transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- رسالة إشعار عائمة (Toast) -->
+    <div id="toastMsg" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-tealbrand-800 text-white px-6 py-3 rounded-full shadow-xl text-sm font-bold border border-tealbrand-600">
+        تم النسخ بنجاح!
+    </div>
+
+    <!-- زر صعود سريع -->
+    <button id="scrollTopBtn" aria-label="العودة إلى الأعلى" title="العودة إلى الأعلى" class="fixed bottom-6 right-6 z-40 hidden w-11 h-11 rounded-2xl bg-white hover:bg-tealbrand-600 text-tealbrand-700 hover:text-white border border-stone-200 shadow-elevated items-center justify-center transition-all cursor-pointer card-lift">
+        <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
+
+    <!-- التذييل (Footer) بتصميم فاتح متناسق مع كامل الموقع -->
+    <footer class="bg-white text-stone-600 py-14 border-t border-stone-200/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-tealbrand-50 border border-tealbrand-100 flex items-center justify-center text-tealbrand-700">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                    <div>
+                        <span class="font-poetry text-xl font-bold text-tealbrand-900 block">ديوان العَروض</span>
+                        <span class="text-xs text-stone-500">موسوعة الشعر العربي وبحوره وقوافيه</span>
+                    </div>
+                </div>
+                <p class="text-sm text-center text-stone-500">صُمم بشغف لإحياء جماليات اللغة العربية وعلم العروض والقوافي.</p>
+                <div class="flex gap-2.5 text-base">
+                    <a href="#purposes" class="w-9 h-9 rounded-xl bg-ivory-100 hover:bg-tealbrand-50 text-stone-600 hover:text-tealbrand-700 flex items-center justify-center transition-colors" title="الأغراض"><i class="fa-solid fa-book"></i></a>
+                    <a href="#pioneers" class="w-9 h-9 rounded-xl bg-ivory-100 hover:bg-tealbrand-50 text-stone-600 hover:text-tealbrand-700 flex items-center justify-center transition-colors" title="رواد الشعر"><i class="fa-solid fa-users"></i></a>
+                    <a href="#meters" class="w-9 h-9 rounded-xl bg-ivory-100 hover:bg-tealbrand-50 text-stone-600 hover:text-tealbrand-700 flex items-center justify-center transition-colors" title="البحور"><i class="fa-solid fa-compass"></i></a>
+                    <a href="#analyzer" class="w-9 h-9 rounded-xl bg-ivory-100 hover:bg-tealbrand-50 text-stone-600 hover:text-tealbrand-700 flex items-center justify-center transition-colors" title="الميزان العروضي"><i class="fa-solid fa-scale-balanced"></i></a>
+                </div>
+            </div>
+
+            <!-- شريط الإشراف والاعتماد في آخر الصفحة -->
+            <div class="pt-6 border-t border-ivory-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+                <div class="flex items-center gap-2 text-stone-600">
+                    <i class="fa-solid fa-user-graduate text-tealbrand-600"></i>
+                    <span>عمل الطالبان: <strong class="text-tealbrand-900">أمير محمد</strong> و <strong class="text-tealbrand-900">حسن أحمد</strong></span>
+                </div>
+                <div class="flex items-center gap-2 text-gold-700 bg-gold-50 px-4 py-2 rounded-full border border-gold-200">
+                    <i class="fa-solid fa-chalkboard-user text-gold-600"></i>
+                    <span>بإشراف المعلمان: <strong class="text-stone-900">محمد مقابلة</strong> و <strong class="text-stone-900">حكمت ملكاوي</strong></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- الأكواد البرمجية التفاعلية (JavaScript) -->
+    <script>
+        // 1. قاعدة بيانات الأبيات المختارة للواجهة الرئيسية
+        const featuredQuotes = [
+            {
+                sadr: "الخَيلُ وَاللَيلُ وَالبَيداءُ تَعرِفُني",
+                ajuz: "وَالسَيفُ وَالرُمحُ وَالقِرطاسُ وَالقَلَمُ",
+                author: "أبو الطيب المتنبي (غرض الفخر)",
+                meter: "البحر البسيط"
+            },
+            {
+                sadr: "وَمَن يَتَهَيَّب صُعودَ الجِبالِ",
+                ajuz: "يَعِش أَبَدَ الدَهرِ بَينَ الحُفَر",
+                author: "أبو القاسم الشابي (غرض الحكمة)",
+                meter: "البحر المتقارب"
+            },
+            {
+                sadr: "أَغَرُّ عَلَيهِ لِلنُبُوَّةِ خاتَمٌ",
+                ajuz: "مِنَ اللَهِ مَشهودٌ يَلوحُ وَيَشهَدُ",
+                author: "حسان بن ثابت (غرض المدح)",
+                meter: "البحر الطويل"
+            },
+            {
+                sadr: "أَلا كُلُّ شَيءٍ ما خَلا اللَهَ باطِلُ",
+                ajuz: "وَكُلُّ نَعيمٍ لا مَحالَةَ زائِلُ",
+                author: "لبيد بن ربيعة (غرض الزهد والحكمة)",
+                meter: "البحر الطويل"
+            },
+            {
+                sadr: "بِقَدرِ الكَدِّ تُكتَسَبُ المَعالي",
+                ajuz: "وَمَن طَلَبَ العُلا سَهِرَ اللَيالي",
+                author: "الإمام الشافعي (غرض الحكمة)",
+                meter: "البحر الوافر"
+            }
+        ];
+
+        // 2. قاعدة بيانات أغراض الشعر العربي
+        const poetryPurposes = [
+            {
+                id: "fakhr",
+                title: "الفَخْر والحماسة",
+                category: "ذاتي وجماعي",
+                icon: "fa-shield-halved",
+                desc: "تغني الشاعر بخصاله الحميدة كالشجاعة والكرم وعزة النفس، أو اعتزازه بقبيلته وأمته وأمجادها.",
+                exampleSadr: "إِذا بَلَغَ الفِطامَ لَنا صَبِيٌّ",
+                exampleAjuz: "تَخِرُّ لَهُ الجَبابِرُ ساجِدينا",
+                poets: "عنترة بن شداد، عمرو بن كلثوم، المتنبي"
+            },
+            {
+                id: "ghazal",
+                title: "الغَزَل والنسيب",
+                category: "وجداني",
+                icon: "fa-heart",
+                desc: "التعبير عن عواطف الحب والشوق والوجد، وينقسم إلى غزل عفيف (عذري) وغزل صريح (حضري).",
+                exampleSadr: "أَغارُ عَلَيكِ مِن عَيني وَمِنّي",
+                exampleAjuz: "وَمِنكِ وَمِن زَمانِكِ وَالمَكانِ",
+                poets: "جميل بثينة، قيس بن الملوح، عمر بن أبي ربيعة"
+            },
+            {
+                id: "ritha",
+                title: "الرِّثاء",
+                category: "وجداني",
+                icon: "fa-droplet",
+                desc: "تأبين الميت وذكر محاسنه والتفجع على فقده، وهو من أصدق الأغراض الشعرية عاطفةً.",
+                exampleSadr: "وَما كانَ قَيسٌ هُلكُهُ هُلكُ واحِدٍ",
+                exampleAjuz: "وَلَكِنَّهُ بُنيانُ قَومٍ تَهَدَّما",
+                poets: "الخنساء، مالك بن الريب، ابن الرومي"
+            },
+            {
+                id: "madh",
+                title: "المَدْح",
+                category: "اجتماعي",
+                icon: "fa-crown",
+                desc: "تعداد مناقب الممدوح وصفاته النبيلة كالعدل والجود والشجاعة، سواء أكان قائداً أم عالماً أم صديقاً.",
+                exampleSadr: "عَلى قَدرِ أَهلِ العَزمِ تَأتي العَزائِمُ",
+                exampleAjuz: "وَتَأتي عَلى قَدرِ الكِرامِ المَكارِمُ",
+                poets: "زهير بن أبي سلمى، الأعشى، البحتري"
+            },
+            {
+                id: "hikma",
+                title: "الحِكْمَة والزُّهْد",
+                category: "فكري",
+                icon: "fa-lightbulb",
+                desc: "خلاصة تجارب الشاعر في الحياة ونظرته الفلسفية للوجود والأخلاق، والدعوة إلى الترفع عن الدنيا.",
+                exampleSadr: "دَعِ الأَيّامَ تَفعَلُ ما تَشاءُ",
+                exampleAjuz: "وَطِب نَفساً إِذا حَكَمَ القَضاءُ",
+                poets: "زهير، أبو العتاهية، أبو العلاء المعري"
+            },
+            {
+                id: "hija",
+                title: "الهِجاء",
+                category: "اجتماعي",
+                icon: "fa-fire-flame-curved",
+                desc: "ذم الخصوم وتجريدهم من الفضائل وتصوير عيوبهم بأسلوب ساخر أو لاذع.",
+                exampleSadr: "فَغُضَّ الطَرفَ إِنَّكَ مِن نُمَيرٍ",
+                exampleAjuz: "فَلا كَعباً بَلَغتَ وَلا كِلابا",
+                poets: "جرير، الفرزدق، الحطيئة"
+            },
+            {
+                id: "wasf",
+                title: "الوَصْف",
+                category: "تصويري",
+                icon: "fa-mountain-sun",
+                desc: "نقل المشاهد الطبيعية والمعارك والقصور والحيوان بدقة فنية تجعل القارئ كأنه يراها بعينه.",
+                exampleSadr: "أَتاكَ الرَبيعُ الطَلقُ يَختالُ ضاحِكاً",
+                exampleAjuz: "مِنَ الحُسنِ حَتّى كادَ أَن يَتَكَلَّما",
+                poets: "امرؤ القيس، البحتري، ابن خفاجة"
+            },
+            {
+                id: "itizar",
+                title: "الاعْتِذار",
+                category: "وجداني",
+                icon: "fa-hand-holding-heart",
+                desc: "استعطاف الممدوح أو الصديق ودفع التهمة بأسلوب يجمع بين التواضع والحفاظ على الكرامة.",
+                exampleSadr: "فَإِنَّكَ كَاللَيلِ الَّذي هُوَ مُدرِكي",
+                exampleAjuz: "وَإِن خِلتُ أَنَّ المُنتَأى عَنكَ واسِعُ",
+                poets: "النابغة الذبياني، كعب بن زهير"
+            }
+        ];
+
+        // 3. قاعدة بيانات رواد الشعر العربي (القديم والحديث)
+        const ancientPoets = [
+            {
+                id: "imru",
+                name: "امرؤ القيس",
+                title: "أمير شعراء العصر الجاهلي (الملك الضلّيل)",
+                era: "العصر الجاهلي",
+                death: "نحو 540 م",
+                famousFor: "صاحب أشهر المعلقات، وأول من استوقف الصحب وبكى الديار وشبّه النساء بالظباء.",
+                verseSadr: "مِكَرٍّ مِفَرٍّ مُقبِلٍ مُدبِرٍ مَعاً",
+                verseAjuz: "كَجُلمودِ صَخرٍ حَطَّهُ السَيلُ مِن عَلِ",
+                meter: "البحر الطويل",
+                bio: "حُندج بن حُجر الكندي، من ملوك كندة. جمع بين رقة الغزل وقوة الوصف وبراعة التشبيه، وجعل للقصيدة الجاهلية بناءها الفني الكامل."
+            },
+            {
+                id: "antara",
+                name: "عنترة بن شداد",
+                title: "فارس العرب وشاعر المعلقة المذهبة",
+                era: "العصر الجاهلي",
+                death: "نحو 608 م",
+                famousFor: "شعر الفروسية والحماسة والعفة في الغزل العذري بحبيبته عبلة.",
+                verseSadr: "هَل غادَرَ الشُعَراءُ مِن مُتَرَدَّمِ",
+                verseAjuz: "أَم هَل عَرَفتَ الدارَ بَعدَ تَوَهُّمِ",
+                meter: "البحر الكامل",
+                bio: "أحد أشهر فرسان العرب في الجاهلية ومن أصحاب المعلقات. امتاز شعره بجزالة اللفظ في وصف المعارك ورقته المتناهية حين يذكر عبلة."
+            },
+            {
+                id: "zuhayr",
+                name: "زهير بن أبي سلمى",
+                title: "شاعر الحوليات والحكمة",
+                era: "العصر الجاهلي",
+                death: "نحو 609 م",
+                famousFor: "الحكمة البالغة، والدعوة إلى السلام وحقن الدماء في حرب داحس والغبراء.",
+                verseSadr: "سَئِمتُ تَكاليفَ الحَياةِ وَمَن يَعِش",
+                verseAjuz: "ثَمانينَ حَولاً لا أَبا لَكَ يَسأَمِ",
+                meter: "البحر الطويل",
+                bio: "من أصحاب المعلقات، عُرف بتنقيح قصائده لمدة عام كامل قبل إخراجها للناس فسُميت بالحوليات، وقال عنه عمر بن الخطاب: «كان لا يعاظل في الكلام ولا يمدح الرجل إلا بما فيه»."
+            },
+            {
+                id: "khansa",
+                name: "الخنساء (تماضر بنت عمرو)",
+                title: "سيدة شعراء الرثاء في الأدب العربي",
+                era: "المخضرمون وصدر الإسلام",
+                death: "24 هـ / 645 م",
+                famousFor: "رثاء أخويها صخر ومعاوية بصدق عاطفي وأسلوب مؤثر فاق شعراء عصرها.",
+                verseSadr: "يُذَكِّرُني طُلوعُ الشَمسِ صَخراً",
+                verseAjuz: "وَأَذكُرُهُ لِكُلِّ غُروبِ شَمسِ",
+                meter: "البحر الوافر",
+                bio: "أعظم شاعرات العرب، أدركت الإسلام وأسلمت. كان النابغة الذبياني يضرب لها قبة حمراء في سوق عكاظ ويقول لها: «اذهبي فأنتِ أشعر من كل ذات ثديين»."
+            },
+            {
+                id: "hassan",
+                name: "حسان بن ثابت",
+                title: "شاعر الرسول ﷺ",
+                era: "المخضرمون وصدر الإسلام",
+                death: "54 هـ / 674 م",
+                famousFor: "الدفاع عن الإسلام والرسول ﷺ بلسانه وشعره، والرد على شعراء قريش.",
+                verseSadr: "وَأَحسَنُ مِنكَ لَم تَرَ قَطُّ عَيني",
+                verseAjuz: "وَأَجمَلُ مِنكَ لَم تَلِدِ النِساءُ",
+                meter: "البحر الوافر",
+                bio: "صحابي جليل من الأنصار، عاش ستين سنة في الجاهلية وستين في الإسلام. قال له النبي ﷺ: «اهجهم وروح القدس معك»."
+            },
+            {
+                id: "jarir",
+                name: "جرير بن عطية",
+                title: "أحد أقطاب النقائض في العصر الأموي",
+                era: "العصر الأموي",
+                death: "110 هـ / 728 م",
+                famousFor: "عذوبة الغزل، وسرعة البديهة في الهجاء، ومناظراته الشعرية مع الفرزدق والأخطل.",
+                verseSadr: "إِنَّ العُيونَ الَّتي في طَرفِها حَوَرٌ",
+                verseAjuz: "قَتَلنَنا ثُمَّ لَم يُحيينَ قَتلانا",
+                meter: "البحر البسيط",
+                bio: "من فحول شعراء العصر الأموي، جمع بين رقة الغزل وقوة الهجاء. قال عنه النقاد: «جرير يغرف من بحر، والفرزدق ينحت من صخر»."
+            },
+            {
+                id: "mutanabbi",
+                name: "أبو الطيب المتنبي",
+                title: "مالئ الدنيا وشاغل الناس",
+                era: "العصر العباسي",
+                death: "354 هـ / 965 م",
+                famousFor: "الفخر بالنفس، والحكمة السائرة التي تجري مجرى الأمثال، وسيفياته الخالدة.",
+                verseSadr: "عَلى قَدرِ أَهلِ العَزمِ تَأتي العَزائِمُ",
+                verseAjuz: "وَتَأتي عَلى قَدرِ الكِرامِ المَكارِمُ",
+                meter: "البحر الطويل",
+                bio: "أحمد بن الحسين الجعفي الكوفي، أحد أعظم شعراء العربية على الإطلاق. ترك ديواناً حافلاً بالحكمة والفخر والوصف الدقيق للمعارك."
+            },
+            {
+                id: "abu_tammam",
+                name: "أبو تمام (حبيب بن أوس)",
+                title: "رائد مذهب الصنعة والبديع",
+                era: "العصر العباسي",
+                death: "231 هـ / 846 م",
+                famousFor: "بائيته الشهيرة في فتح عمورية، وجمعه لديوان «الحماسة».",
+                verseSadr: "السَيفُ أَصدَقُ أَنباءً مِنَ الكُتُبِ",
+                verseAjuz: "في حَدِّهِ الحَدُّ بَينَ الجِدِّ وَاللَعِبِ",
+                meter: "البحر البسيط",
+                bio: "أحد أمراء البيان في العصر العباسي، امتاز شعره بالعمق الفكري والابتكار في الصور البلاغية والمحسنات البديعية."
+            },
+            {
+                id: "ibn_zaydun",
+                name: "ابن زيدون",
+                title: "بحتري المغرب وأمير شعراء الأندلس",
+                era: "العصر الأندلسي",
+                death: "463 هـ / 1071 م",
+                famousFor: "نونيته الأندلسية الخالدة في ولادة بنت المستكفي، ورقة شعر الحنين والطبيعة.",
+                verseSadr: "أَضحى التَنائي بَديلاً مِن تَدانينا",
+                verseAjuz: "وَنابَ عَن طيبِ لُقيانا تَجافينا",
+                meter: "البحر البسيط",
+                bio: "أبو الوليد أحمد بن زيدون القرطبي، وزير وشاعر أندلسي جمع بين جزالة المشرق ورقة الأندلس وجمال طبيعتها."
+            },
+            {
+                id: "shawqi",
+                name: "أحمد شوقي",
+                title: "أمير الشعراء في العصر الحديث",
+                era: "العصر الحديث",
+                death: "1932 م",
+                famousFor: "إحياء القصيدة العربية الكلاسيكية، والمسرح الشعري، والمدائح النبوية والوطنيات.",
+                verseSadr: "وَلِلحُرِّيَّةِ الحَمراءِ بابٌ",
+                verseAjuz: "بِكُلِّ يَدٍ مُضَرَّجَةٍ يُدَقُّ",
+                meter: "البحر الوافر",
+                bio: "رائد مدرسة الإحياء والبعث، بويع بإمارة الشعر عام 1927م، جمع بين أصالة الأسلوب العباسي وقضايا الأمة العربية الحديثة."
+            },
+            {
+                id: "hafiz",
+                name: "حافظ إبراهيم",
+                title: "شاعر النيل وشاعر الشعب",
+                era: "العصر الحديث",
+                death: "1932 م",
+                famousFor: "قصيدته الخالدة في الدفاع عن اللغة العربية، والتعبير عن هموم الناس والوطن.",
+                verseSadr: "وَسِعتُ كِتابَ اللَهِ لَفظاً وَغايَةً",
+                verseAjuz: "وَما ضِقتُ عَن آيٍ بِهِ وَعِظاتِ",
+                meter: "البحر الطويل",
+                bio: "أحد أعمدة الشعر الحديث في مصر والعالم العربي، عُرف بجزالة أسلوبه ووطنيته الصادقة وارتباط شعره بوجدان الجماهير."
+            },
+            {
+                id: "shabbi",
+                name: "أبو القاسم الشابي",
+                title: "شاعر الخضراء وصاحب إرادة الحياة",
+                era: "العصر الحديث",
+                death: "1934 م",
+                famousFor: "نشيد الحرية وإرادة الحياة، والرومانسية الثائرة التي ألهمت الشعوب.",
+                verseSadr: "إذا الشَّعْبُ يَوْمًا أَرَادَ الْحَيَاةَ",
+                verseAjuz: "فَلَا بُدَّ أَنْ يَسْتَجِيبَ الْقَدَرْ",
+                meter: "البحر المتقارب",
+                bio: "شاعر تونسي مبدع رغم قصر عمره، ترك ديوان «أغاني الحياة» الذي يُعد من أبرز علامات التجديد الرومانسي في الشعر العربي الحديث."
+            },
+            {
+                id: "sayyab",
+                name: "بدر شاكر السياب",
+                title: "رائد حركة الشعر الحر (التفعيلة)",
+                era: "العصر الحديث",
+                death: "1964 م",
+                famousFor: "قصيدة «أنشودة المطر»، وتأسيس مدرسة شعر التفعيلة وتوظيف الأساطير والرموز.",
+                verseSadr: "عَيناكِ غابَتا نَخيلٍ ساعَةَ السَّحَر",
+                verseAjuz: "أَو شُرفَتانِ راحَ يَنأى عَنهُما القَمَر",
+                meter: "بحر الرجز (تفعيلة)",
+                bio: "شاعر عراقي مجدد يُعد من أبرز مؤسسي الشعر العربي الحديث، نقل القصيدة العربية من البناء التقليدي إلى آفاق شعر التفعيلة."
+            },
+            {
+                id: "darwish",
+                name: "محمود درويش",
+                title: "شاعر الأرض والمقاومة والهوية",
+                era: "العصر الحديث",
+                death: "2008 م",
+                famousFor: "تجديد اللغة الشعرية المعاصرة، والجمع بين القضية الوطنية والبعد الإنساني العميق.",
+                verseSadr: "عَلى هَذِهِ الأَرضِ ما يَستَحِقُّ الحَياة",
+                verseAjuz: "عَلى هَذِهِ الأَرضِ سَيِّدَةُ الأَرضِ",
+                meter: "البحر المتقارب (تفعيلة)",
+                bio: "أحد أهم الشعراء الفلسطينيين والعرب في العصر الحديث، ارتبط اسمه بشعر الوطن والحرية، وامتازت قصائده بالموسيقى العالية والرمز الشفيف."
+            },
+            {
+                id: "nizar",
+                name: "نزار قباني",
+                title: "شاعر الحب والمرأة والياسمين الدمشقي",
+                era: "العصر الحديث",
+                death: "1998 م",
+                famousFor: "تبسيط اللغة الشعرية وتقريبها من الناس، والغزل الحديث والقصائد القومية.",
+                verseSadr: "الحُبُّ في الأَرضِ بَعضٌ مِن تَخَيُّلِنا",
+                verseAjuz: "لَو لَم نَجِدهُ عَلَيها لاختَرَعناهُ",
+                meter: "البحر البسيط",
+                bio: "شاعر ودبلوماسي سوري، أسس مدرسة شعرية خاصة تعتمد على الصورة الحسية واللغة السهلة الممتنعة في الغزل والسياسة."
+            }
+        ];
+
+        // 4. قاعدة بيانات البحور الشعرية الستة عشر
+        const poeticMeters = [
+            { name: "البحر الطويل", key: "طَويلٌ لَهُ دونَ البُحورِ فَضائِلُ", pattern: "فَعولُنْ مَفاعيلُنْ فَعولُنْ مَفاعيلُنْ (مرتين)", example: "قِفا نَبكِ مِن ذِكرى حَبيبٍ وَمَنزِلِ ** بِسِقطِ اللِوى بَينَ الدَخولِ فَحَومَلِ", usage: "أكثر البحور استخداماً في الشعر العربي، يمتاز بالفخامة والجزالة." },
+            { name: "البحر المديد", key: "لِمَديدِ الشِّعرِ عِندي صِفاتُ", pattern: "فاعِلاتُنْ فاعِلُنْ فاعِلاتُنْ (مرتين)", example: "يا لَبَكرٍ أَنشِروا لي كُلَيباً ** يا لَبَكرٍ أَينَ أَينَ الفِرارُ", usage: "بحر رقيق الإيقاع قليل الاستعمال في القصائد الطويلة." },
+            { name: "البحر البسيط", key: "إِنَّ البَسيطَ لَدَيهِ يُبسَطُ الأَمَلُ", pattern: "مُسْتَفْعِلُنْ فاعِلُنْ مُسْتَفْعِلُنْ فاعِلُنْ (مرتين)", example: "السَيفُ أَصدَقُ أَنباءً مِنَ الكُتُبِ ** في حَدِّهِ الحَدُّ بَينَ الجِدِّ وَاللَعِبِ", usage: "ثاني أشهر البحور، يجمع بين الرصانة والتدفق الموسيقي." },
+            { name: "البحر الوافر", key: "بُحورُ الشِّعرِ وافِرُها جَميلُ", pattern: "مُفاعَلَتُنْ مُفاعَلَتُنْ فَعولُنْ (مرتين)", example: "سَلوا قَلبي غَداةَ سَلا وَثابا ** لَعَلَّ عَلى الجَمالِ لَهُ عِتابا", usage: "يمتاز بالمرونة والغنائية العالية والسهولة." },
+            { name: "البحر الكامل", key: "كَمُلَ الجَمالُ مِنَ البُحورِ الكامِلُ", pattern: "مُتَفاعِلُنْ مُتَفاعِلُنْ مُتَفاعِلُنْ (مرتين)", example: "وَإِذا صَحَوتُ فَما أُقَصِّرُ عَن نَدىً ** وَكَما عَلِمتِ شَمائِلي وَتَكَرُّمي", usage: "من أوسع البحور انتشاراً، يصلح للفخر والحماسة والرثاء." },
+            { name: "البحر الهزج", key: "عَلى الأَهزاجِ تَسهيلُ", pattern: "مَفاعيلُنْ مَفاعيلُنْ (مرتين)", example: "عَفَونا عَن بَني ذُهلٍ ** وَقُلنا القَومُ إِخوانُ", usage: "بحر خفيف مجزوء دائماً، يناسب الغناء والمقطوعات القصيرة." },
+            { name: "البحر الرجز", key: "في أَبحُرِ الأَرجازِ بَحرٌ يَسهُلُ", pattern: "مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ (مرتين)", example: "دارٌ لِسَلمى إِذ سُلَيمى جارةٌ ** قَفرٌ تُرى آياتُها مِثلَ الزُبُر", usage: "يُسمى «حمار الشعراء» لكثرة جوازاته، وتُكتب عليه المنظومات العلمية." },
+            { name: "البحر الرمل", key: "رَمَلُ الأَبحُرِ تَرويهِ الثِّقاتُ", pattern: "فاعِلاتُنْ فاعِلاتُنْ فاعِلاتُنْ (مرتين)", example: "جادَكَ الغَيثُ إِذا الغَيثُ هَمى ** يا زَمانَ الوَصلِ بِالأَندَلُسِ", usage: "بحر عذب الإيقاع، شاع في الموشحات الأندلسية والشعر الحديث." },
+            { name: "البحر السريع", key: "بَحرٌ سَريعٌ ما لَهُ ساحِلُ", pattern: "مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ فاعِلُنْ (مرتين)", example: "هاجَ الهَوى رَسمٌ بِذاتِ الغَضى ** مُخلَولِقٌ مُستَعجِمٌ مُحوِلُ", usage: "يتميز بسرعة إيقاعه وخفته في الوصف والقصص الشعري." },
+            { name: "البحر المنسرح", key: "مُنسَرِحٌ فيهِ يُضرَبُ المَثَلُ", pattern: "مُسْتَفْعِلُنْ مَفْعولاتُ مُسْتَفْعِلُنْ (مرتين)", example: "إِنَّ ابنَ زَيدٍ لا زالَ مُستَعمِلاً ** لِلخَيرِ يُفشي في مِصرِهِ العُرُفا", usage: "بحر ذو نغمة خاصة يحتاج إلى شاعر متمكن." },
+            { name: "البحر الخفيف", key: "يا خَفيفاً خَفَّت بِهِ الحَرَكاتُ", pattern: "فاعِلاتُنْ مُسْتَفْعِلُنْ فاعِلاتُنْ (مرتين)", example: "صاحِ هَذي قُبورُنا تَملَأُ الرُحبَ ** فَأَينَ القُبورُ مِن عَهدِ عادِ", usage: "أخف البحور على النفس، يجمع بين الرقة والعمق الفلسفي." },
+            { name: "البحر المضارع", key: "تُعَدُّ المُضارِعاتُ", pattern: "مَفاعيلُنْ فاعِلاتُنْ (مرتين)", example: "دَعاني إِلى سُعادٍ ** دَواعي هَوى سُعادِ", usage: "من البحور النادرة جداً في الشعر العربي القديم." },
+            { name: "البحر المقتضب", key: "اِقتَضِب كَما سَأَلوا", pattern: "مَفْعولاتُ مُسْتَفْعِلُنْ (مرتين)", example: "حامِلُ الهَوى تَعِبُ ** يَستَخِفُّهُ الطَرَبُ", usage: "بحر مجزوء دائماً، قليل الورود لكنه عذب الموسيقى." },
+            { name: "البحر المجتث", key: "اِجتُثَّتِ الحَرَكاتُ", pattern: "مُسْتَفْعِلُنْ فاعِلاتُنْ (مرتين)", example: "البَطنُ مِنها خَميصٌ ** وَالوَجهُ مِثلُ الهِلالِ", usage: "مجزوء دائماً، شاع في العصر العباسي والأندلسي." },
+            { name: "البحر المتقارب", key: "عَنِ المُتَقارِبِ قالَ الخَليلُ", pattern: "فَعولُنْ فَعولُنْ فَعولُنْ فَعولُنْ (مرتين)", example: "أَتاكَ الرَبيعُ الطَلقُ يَختالُ ضاحِكاً ** مِنَ الحُسنِ حَتّى كادَ أَن يَتَكَلَّما", usage: "بحر متدفق الإيقاع يشبه وقع حوافر الخيل، يكثر في الحماسة." },
+            { name: "البحر المتدارك (المُحْدَث)", key: "حَرَكاتُ المُحدَثِ تَنتَقِلُ", pattern: "فاعِلُنْ فاعِلُنْ فاعِلُنْ فاعِلُنْ (مرتين)", example: "يا لَيلُ الصَّبُّ مَتى غَدُهُ ** أَقيامُ السّاعَةِ مَوعِدُهُ", usage: "استدركه الأخفش على الخليل، ويُسمى أيضاً الخبب." }
+        ];
+
+        // 5. حروف القافية الستة
+        const rhymeLetters = [
+            { name: "الرَّوِيّ", role: "أهم حروف القافية؛ وهو الحرف الذي تُبنى عليه القصيدة وتُنسب إليه (مثل: لاميّة، ميميّة).", example: "اللام في: وَمَنزِلِ / فَحَومَلِ" },
+            { name: "الوَصْل", role: "حرف مدّ ينشأ عن إشباع حركة الروي، أو هاء تلي حرف الروي مباشرة.", example: "الياء الناشئة عن كسرة اللام في: فَحَومَلي" },
+            { name: "الخُروج", role: "حرف مدّ ينشأ عن إشباع حركة هاء الوصل المتحركة.", example: "الألف في: مَنازِلُها" },
+            { name: "الرِّدْف", role: "حرف مدّ (ألف، واو، ياء) يسبق حرف الروي مباشرة دون فاصل.", example: "الألف في: الكِرامُ" },
+            { name: "التَّأسيس", role: "ألف مدّ يفصل بينها وبين حرف الروي حرف واحد متحرك.", example: "الألف في: مَنازِلُ" },
+            { name: "الدَّخيل", role: "الحرف المتحرك الذي يقع بين ألف التأسيس وحرف الروي.", example: "الزاي في: مَنازِلُ" }
+        ];
+
+        // --- القائمة المنسدلة للهواتف ---
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn?.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu?.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // --- إشعار Toast ---
+        function showToast(message) {
+            const toast = document.getElementById('toastMsg');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        // --- الأبيات المختارة والمفضلة ---
+        let currentQuoteIndex = 0;
+        let savedFavorites = [];
+        try {
+            savedFavorites = JSON.parse(localStorage.getItem('diwanFavorites') || '[]');
+        } catch (e) {
+            savedFavorites = [];
+        }
+
+        const quoteTextEl = document.getElementById('quoteText');
+        const quoteAuthorEl = document.getElementById('quoteAuthor');
+        const quoteMeterBadgeEl = document.getElementById('quoteMeterBadge');
+
+        function updateFavoriteUI() {
+            const countEl = document.getElementById('favCountLabel');
+            const iconEl = document.getElementById('favQuoteIcon');
+            const navDot = document.getElementById('navFavDot');
+
+            if (countEl) countEl.textContent = `المفضلة (${savedFavorites.length})`;
+            if (navDot) {
+                navDot.classList.toggle('hidden', savedFavorites.length === 0);
+            }
+
+            const current = featuredQuotes[currentQuoteIndex];
+            const isSaved = savedFavorites.some(item => item.sadr === current.sadr);
+            if (iconEl) {
+                iconEl.className = isSaved ? "fa-solid fa-heart text-rose-500" : "fa-regular fa-heart";
+            }
+        }
+
+        function renderFeaturedQuote(index) {
+            const q = featuredQuotes[index];
+            quoteMeterBadgeEl.textContent = q.meter;
+            quoteTextEl.innerHTML = `<p>${q.sadr}</p><p class="text-tealbrand-700">${q.ajuz}</p>`;
+            quoteAuthorEl.textContent = q.author;
+            updateFavoriteUI();
+        }
+
+        document.getElementById('saveFavoriteQuoteBtn')?.addEventListener('click', () => {
+            const current = featuredQuotes[currentQuoteIndex];
+            const idx = savedFavorites.findIndex(item => item.sadr === current.sadr);
+            if (idx > -1) {
+                savedFavorites.splice(idx, 1);
+                showToast("تمت إزالة البيت من المفضلة.");
+            } else {
+                savedFavorites.push(current);
+                showToast("تم حفظ البيت في المفضلة!");
+            }
+            try {
+                localStorage.setItem('diwanFavorites', JSON.stringify(savedFavorites));
+            } catch (e) {}
+            updateFavoriteUI();
+        });
+
+        document.getElementById('nextQuoteBtn')?.addEventListener('click', () => {
+            currentQuoteIndex = (currentQuoteIndex + 1) % featuredQuotes.length;
+            renderFeaturedQuote(currentQuoteIndex);
+        });
+
+        // --- مؤشر تقدم القراءة وزر الصعود للأعلى ---
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+            const bar = document.getElementById('readingProgressBar');
+            if (bar) bar.style.width = `${progress}%`;
+
+            if (scrollTopBtn) {
+                if (scrollTop > 380) {
+                    scrollTopBtn.classList.remove('hidden');
+                    scrollTopBtn.classList.add('flex');
+                } else {
+                    scrollTopBtn.classList.add('hidden');
+                    scrollTopBtn.classList.remove('flex');
+                }
+            }
+        });
+
+        scrollTopBtn?.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // --- نافذة الأبيات المحفوظة ---
+        function openFavoritesModal() {
+            if (!savedFavorites.length) {
+                showModal(`
+                    <div class="text-center py-6">
+                        <div class="w-12 h-12 rounded-2xl bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center mx-auto mb-3 text-xl">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <h3 class="font-poetry text-2xl font-bold text-tealbrand-900 mb-2">لا توجد أبيات محفوظة بعد</h3>
+                        <p class="text-sm text-stone-500">اضغط على زر «المفضلة» في بطاقة البيت المختار لحفظ أبياتك المفضلة هنا.</p>
+                    </div>
+                `);
+                return;
+            }
+            const listHtml = savedFavorites.map((fav, idx) => `
+                <div class="p-4 rounded-2xl bg-ivory-50 border border-stone-200/80">
+                    <div class="flex justify-between items-center text-xs text-stone-500 mb-2">
+                        <span class="font-bold text-tealbrand-700">${fav.meter || "شعر عربي"}</span>
+                        <button type="button" onclick="removeFavoriteByIndex(${idx})" class="text-rose-600 hover:text-rose-700 font-bold cursor-pointer">حذف</button>
+                    </div>
+                    <p class="font-poetry text-lg text-stone-900">${fav.sadr}</p>
+                    <p class="font-poetry text-lg text-tealbrand-700 mt-1">${fav.ajuz}</p>
+                    <p class="text-xs text-stone-500 mt-2">${fav.author}</p>
+                </div>
+            `).join('');
+            showModal(`
+                <h3 class="font-poetry text-2xl font-bold text-tealbrand-900 mb-4">الأبيات المحفوظة في المفضلة (${savedFavorites.length})</h3>
+                <div class="space-y-3 max-h-[60vh] overflow-y-auto pl-1">${listHtml}</div>
+            `);
+        }
+
+        document.getElementById('openFavoritesModalBtn')?.addEventListener('click', openFavoritesModal);
+        document.getElementById('navFavoritesBtn')?.addEventListener('click', openFavoritesModal);
+
+        function removeFavoriteByIndex(index) {
+            savedFavorites.splice(index, 1);
+            try {
+                localStorage.setItem('diwanFavorites', JSON.stringify(savedFavorites));
+            } catch (e) {}
+            updateFavoriteUI();
+            showToast("تم حذف البيت من المفضلة.");
+            hideModal();
+        }
+
+        // --- نبض إيقاعي تجريبي للبحر العروضي (Web Audio API) ---
+        function playMeterPulse(meterIndex) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const steps = 4 + (meterIndex % 3);
+                const baseFreq = 360 + (meterIndex % 5) * 35;
+                for (let i = 0; i < steps; i++) {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+                    osc.frequency.value = i % 2 === 0 ? baseFreq : baseFreq * 1.25;
+                    const startTime = ctx.currentTime + i * 0.24;
+                    gain.gain.setValueAtTime(0.001, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.08, startTime + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.19);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + 0.2);
+                }
+                showToast("تشغيل نبض إيقاعي تجريبي للبحر");
+            } catch (e) {
+                showToast("تعذر تشغيل الصوت في هذا المتصفح.");
+            }
+        }
+
+        function sendToAnalyzer(sadr, ajuz) {
+            document.getElementById('sadrInput').value = sadr;
+            document.getElementById('ajuzInput').value = ajuz;
+            runAnalyzer();
+            document.getElementById('analyzer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- النوافذ المنبثقة ---
+        const modalEl = document.getElementById('detailModal');
+        const modalContentEl = document.getElementById('modalContent');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        function showModal(html) {
+            modalContentEl.innerHTML = html;
+            modalEl.classList.remove('hidden');
+            modalEl.classList.add('flex');
+        }
+
+        function hideModal() {
+            modalEl.classList.add('hidden');
+            modalEl.classList.remove('flex');
+        }
+
+        closeModalBtn?.addEventListener('click', hideModal);
+        modalEl?.addEventListener('click', (e) => {
+            if (e.target === modalEl) hideModal();
+        });
+
+        function openPoetModal(id) {
+            const poet = ancientPoets.find(p => p.id === id);
+            if (!poet) return;
+            showModal(`
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-gold-50 border border-gold-200 text-gold-700">${poet.era} • ${poet.death}</span>
+                <h3 class="font-poetry text-3xl font-bold text-tealbrand-900 mt-3">${poet.name}</h3>
+                <p class="text-sm font-bold text-gold-600 mb-4">${poet.title}</p>
+                <p class="text-sm text-stone-600 leading-relaxed mb-5">${poet.bio}</p>
+                <div class="bg-ivory-50 border border-stone-200/80 rounded-2xl p-5 mb-5 text-center">
+                    <p class="font-poetry text-xl text-stone-900">${poet.verseSadr}</p>
+                    <p class="font-poetry text-xl text-tealbrand-700 mt-1">${poet.verseAjuz}</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button type="button" onclick="hideModal(); sendToAnalyzer('${escapeJs(poet.verseSadr)}', '${escapeJs(poet.verseAjuz)}')" class="px-5 py-2.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold cursor-pointer">قطّع البيت في المختبر</button>
+                    <button type="button" onclick="openCardDesigner('${escapeJs(poet.verseSadr)}', '${escapeJs(poet.verseAjuz)}', '${escapeJs(poet.name)}')" class="px-5 py-2.5 rounded-xl bg-gold-100 hover:bg-gold-200 text-gold-700 text-xs font-bold cursor-pointer">صمّم بطاقة للبيت</button>
+                </div>
+            `);
+        }
+
+        function openMeterModal(index) {
+            const m = poeticMeters[index];
+            if (!m) return;
+            showModal(`
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-tealbrand-50 border border-tealbrand-100 text-tealbrand-700">تفاصيل البحر العروضي</span>
+                <h3 class="font-poetry text-3xl font-bold text-tealbrand-900 mt-3 mb-2">${m.name}</h3>
+                <p class="font-poetry text-lg text-gold-600 mb-4">المفتاح: ${m.key}</p>
+                <div class="p-4 rounded-2xl bg-ivory-50 border border-stone-200/80 mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs text-stone-500 block mb-1">التفاعيل الأساسية:</span>
+                        <p class="font-bold text-sm text-tealbrand-900">${m.pattern}</p>
+                    </div>
+                    <button type="button" onclick="playMeterPulse(${index})" class="px-4 py-2 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold shrink-0 cursor-pointer">
+                        <i class="fa-solid fa-volume-high ml-1"></i> نبض الإيقاع
+                    </button>
+                </div>
+                <div class="p-5 rounded-2xl bg-tealbrand-50/70 border border-tealbrand-100 mb-4 text-center">
+                    <span class="text-xs text-tealbrand-700 font-bold block mb-2">شاهد شعري:</span>
+                    <p class="font-poetry text-xl text-stone-900">${m.example}</p>
+                </div>
+                <p class="text-sm text-stone-600 leading-relaxed">${m.usage}</p>
+            `);
+        }
+
+        const cardThemes = {
+            emerald: "from-tealbrand-50 via-white to-gold-50 text-stone-900 border-tealbrand-200",
+            amber: "from-gold-50 via-ivory-50 to-amber-50 text-stone-900 border-gold-200",
+            sky: "from-sky-50 via-white to-tealbrand-50 text-stone-900 border-sky-200"
+        };
+
+        function switchCardTheme(themeKey) {
+            const cardEl = document.getElementById('customPoetryCard');
+            if (!cardEl || !cardThemes[themeKey]) return;
+            cardEl.className = `rounded-3xl p-8 bg-gradient-to-br ${cardThemes[themeKey]} text-center border shadow-elevated mb-5 editorial-dots transition-all`;
+        }
+
+        function openCardDesigner(sadr, ajuz, caption = "ديوان العَروض") {
+            showModal(`
+                <h3 class="font-poetry text-2xl font-bold text-tealbrand-900 mb-3">مصمم بطاقة البيت الشعري</h3>
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <span class="text-xs text-stone-500">طابع البطاقة:</span>
+                    <button type="button" onclick="switchCardTheme('emerald')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-tealbrand-50 text-tealbrand-800 border border-tealbrand-200 cursor-pointer">زمردي ناعم</button>
+                    <button type="button" onclick="switchCardTheme('amber')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-gold-50 text-gold-700 border border-gold-200 cursor-pointer">عاجي ذهبي</button>
+                    <button type="button" onclick="switchCardTheme('sky')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200 cursor-pointer">سماوي هادئ</button>
+                </div>
+                <div id="customPoetryCard" class="rounded-3xl p-8 bg-gradient-to-br ${cardThemes.emerald} text-center border shadow-elevated mb-5 editorial-dots transition-all">
+                    <div class="text-xs text-gold-700 font-bold mb-4 tracking-wider">✦ ${caption} ✦</div>
+                    <p class="font-poetry text-2xl sm:text-3xl leading-loose mb-2 text-stone-900">${sadr}</p>
+                    <p class="font-poetry text-2xl sm:text-3xl leading-loose text-tealbrand-700 mb-6">${ajuz}</p>
+                    <div class="text-[11px] text-stone-500 border-t border-stone-200/80 pt-3 flex justify-between">
+                        <span>ديوان العَروض</span>
+                        <span>أمير محمد • حسن أحمد</span>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="copyText('${escapeJs(sadr)}\\n${escapeJs(ajuz)} — ${escapeJs(caption)}')" class="px-5 py-2.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold text-xs cursor-pointer">
+                        <i class="fa-regular fa-copy ml-1"></i> نسخ نص البطاقة
+                    </button>
+                </div>
+            `);
+        }
+
+        document.getElementById('designHeroCardBtn')?.addEventListener('click', () => {
+            const q = featuredQuotes[currentQuoteIndex];
+            openCardDesigner(q.sadr, q.ajuz, q.author);
+        });
+
+        document.getElementById('designAnalyzerCardBtn')?.addEventListener('click', () => {
+            const sadr = document.getElementById('sadrInput').value.trim() || "بيت شعري";
+            const ajuz = document.getElementById('ajuzInput').value.trim() || "شطر عروضي";
+            openCardDesigner(sadr, ajuz, "المختبر العروضي");
+        });
+
+        function escapeJs(str) {
+            return String(str || "")
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '&quot;');
+        }
+
+        function copyText(text) {
+            const temp = document.createElement('textarea');
+            temp.value = String(text || '').replace(/\\n/g, '\n');
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast("تم النسخ إلى الحافظة بنجاح!");
+            } catch (err) {
+                showToast("تعذر النسخ تلقائياً.");
+            }
+            document.body.removeChild(temp);
+        }
+
+        // --- 1. تصفية وعرض أغراض الشعر العربي ---
+        function renderPurposeFilters(selected = "الكل") {
+            const container = document.getElementById('purposeFilters');
+            if (!container) return;
+            const categories = ["الكل", ...new Set(poetryPurposes.map(p => p.category))];
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === selected;
+                return `
+                    <button type="button" onclick="selectPurposeCategory('${escapeJs(cat)}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                        isActive
+                            ? 'bg-tealbrand-600 text-white shadow-soft'
+                            : 'bg-white text-stone-600 border border-stone-200 hover:border-tealbrand-400 hover:text-tealbrand-700'
+                    }">${cat}</button>
+                `;
+            }).join('');
+        }
+
+        function selectPurposeCategory(cat) {
+            renderPurposeFilters(cat);
+            renderPurposes(cat);
+        }
+
+        function renderPurposes(category = "الكل") {
+            const grid = document.getElementById('purposesGrid');
+            if (!grid) return;
+            const filtered = category === "الكل"
+                ? poetryPurposes
+                : poetryPurposes.filter(p => p.category === category);
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="bg-white rounded-3xl p-6 border border-stone-200/80 shadow-soft hover:shadow-elevated card-lift flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-tealbrand-50 border border-tealbrand-100 text-tealbrand-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-ivory-100 text-stone-600 border border-stone-200/70">${item.category}</span>
+                        </div>
+                        <h3 class="font-poetry text-2xl font-bold text-tealbrand-900 mb-2">${item.title}</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">${item.desc}</p>
+                        <div class="p-3.5 rounded-2xl bg-ivory-50 border border-stone-200/70 text-center mb-3">
+                            <p class="font-poetry text-base text-stone-900">${item.exampleSadr}</p>
+                            <p class="font-poetry text-base text-tealbrand-700 mt-0.5">${item.exampleAjuz}</p>
+                        </div>
+                        <p class="text-[11px] text-stone-500 mb-4"><strong class="text-stone-700">أعلامه:</strong> ${item.poets}</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-3 border-t border-ivory-200">
+                        <button type="button" onclick="sendToAnalyzer('${escapeJs(item.exampleSadr)}', '${escapeJs(item.exampleAjuz)}')" class="flex-1 py-2 px-3 rounded-xl bg-tealbrand-50 hover:bg-tealbrand-600 text-tealbrand-800 hover:text-white text-xs font-bold transition-colors cursor-pointer">
+                            تقطيع الشاهد
+                        </button>
+                        <button type="button" onclick="openCardDesigner('${escapeJs(item.exampleSadr)}', '${escapeJs(item.exampleAjuz)}', '${escapeJs(item.title)}')" class="py-2 px-3 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-700 border border-gold-200/70 text-xs font-bold transition-colors cursor-pointer" title="تصميم بطاقة">
+                            <i class="fa-solid fa-palette"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // --- 2. تصفية وعرض رواد الشعر العربي ---
+        function renderEraFilters(selected = "الكل") {
+            const container = document.getElementById('eraFilters');
+            if (!container) return;
+            const eras = ["الكل", ...new Set(ancientPoets.map(p => p.era))];
+            container.innerHTML = eras.map(era => {
+                const isActive = era === selected;
+                return `
+                    <button type="button" onclick="selectPoetEra('${escapeJs(era)}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                        isActive
+                            ? 'bg-tealbrand-600 text-white shadow-soft'
+                            : 'bg-ivory-50 text-stone-600 border border-stone-200 hover:border-tealbrand-400 hover:text-tealbrand-700'
+                    }">${era}</button>
+                `;
+            }).join('');
+        }
+
+        function selectPoetEra(era) {
+            renderEraFilters(era);
+            renderPioneers(era);
+        }
+
+        function renderPioneers(era = "الكل") {
+            const grid = document.getElementById('pioneersGrid');
+            if (!grid) return;
+            const list = era === "الكل"
+                ? ancientPoets
+                : ancientPoets.filter(p => p.era === era);
+
+            grid.innerHTML = list.map(poet => `
+                <article class="bg-ivory-50 rounded-3xl p-6 border border-stone-200/80 shadow-soft hover:shadow-elevated hover:bg-white card-lift flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-tealbrand-50 text-tealbrand-700 border border-tealbrand-100">${poet.era}</span>
+                            <span class="text-xs text-stone-500 font-medium">${poet.meter}</span>
+                        </div>
+                        <h3 class="font-poetry text-2xl font-bold text-tealbrand-900">${poet.name}</h3>
+                        <p class="text-xs font-bold text-gold-600 mb-3">${poet.title}</p>
+                        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">${poet.famousFor}</p>
+                        <div class="p-3.5 rounded-2xl bg-white border border-stone-200/70 text-center mb-4">
+                            <p class="font-poetry text-base text-stone-900">${poet.verseSadr}</p>
+                            <p class="font-poetry text-base text-tealbrand-700 mt-0.5">${poet.verseAjuz}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-3 border-t border-stone-200/70">
+                        <button type="button" onclick="openPoetModal('${escapeJs(poet.id)}')" class="px-4 py-2 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold transition-colors cursor-pointer">
+                            السيرة والديوان
+                        </button>
+                        <button type="button" onclick="sendToAnalyzer('${escapeJs(poet.verseSadr)}', '${escapeJs(poet.verseAjuz)}')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-ivory-100 text-stone-700 border border-stone-200 text-xs font-bold transition-colors cursor-pointer">
+                            تقطيع البيت
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // --- 3. عرض البحور الشعرية الستة عشر ---
+        function renderMeters(filterQuery = "") {
+            const grid = document.getElementById('metersGrid');
+            if (!grid) return;
+            const q = String(filterQuery || "").trim();
+            const items = poeticMeters
+                .map((m, idx) => ({ ...m, idx }))
+                .filter(m => !q || m.name.includes(q) || m.key.includes(q) || m.pattern.includes(q));
+
+            if (!items.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-stone-500 bg-white rounded-3xl border border-stone-200">لا توجد بحور مطابقة لبحثك «${q}».</div>`;
+                return;
+            }
+
+            grid.innerHTML = items.map(m => `
+                <article class="bg-white rounded-3xl p-6 border border-stone-200/80 shadow-soft hover:shadow-elevated card-lift flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-ivory-100 text-tealbrand-800 border border-stone-200/70">بحر رقم (${m.idx + 1})</span>
+                            <button type="button" onclick="playMeterPulse(${m.idx})" class="w-8 h-8 rounded-xl bg-tealbrand-50 hover:bg-tealbrand-600 text-tealbrand-700 hover:text-white flex items-center justify-center transition-colors cursor-pointer" title="تشغيل نبض إيقاعي">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-poetry text-2xl font-bold text-tealbrand-900 mb-1">${m.name}</h3>
+                        <p class="font-poetry text-sm text-gold-600 font-bold mb-3">المفتاح: ${m.key}</p>
+                        <div class="p-3 rounded-2xl bg-ivory-50 border border-stone-200/70 text-xs font-bold text-stone-700 mb-3">
+                            ${m.pattern}
+                        </div>
+                        <p class="font-poetry text-sm text-stone-800 bg-tealbrand-50/50 border border-tealbrand-100/70 p-3 rounded-xl mb-4 leading-relaxed">${m.example}</p>
+                    </div>
+                    <button type="button" onclick="openMeterModal(${m.idx})" class="w-full py-2.5 rounded-xl bg-ivory-100 hover:bg-tealbrand-600 text-tealbrand-800 hover:text-white text-xs font-bold transition-colors cursor-pointer">
+                        تفاصيل البحر والشواهد
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        document.getElementById('meterSearch')?.addEventListener('input', (e) => renderMeters(e.target.value));
+
+        // --- 4. حروف القافية الستة ومُعجم القوافي ---
+        function renderRhymeLetters() {
+            const container = document.getElementById('rhymeLettersList');
+            if (!container) return;
+            container.innerHTML = rhymeLetters.map((item, i) => `
+                <div class="p-4 rounded-2xl bg-white border border-stone-200/80 shadow-sm">
+                    <h4 class="font-poetry text-xl font-bold text-tealbrand-800 mb-1.5">${i + 1}. ${item.name}</h4>
+                    <p class="text-xs text-stone-600 leading-relaxed mb-2.5">${item.role}</p>
+                    <p class="text-xs font-bold text-gold-700 bg-gold-50 inline-block px-2.5 py-1 rounded-lg">مثال: ${item.example}</p>
+                </div>
+            `).join('');
+        }
+
+        const rhymeDictionaryBank = {
+            "ام": ["سلام", "وئام", "غرام", "كرام", "أيام", "هيام", "مقام", "نظام", "إكرام", "ابتسام"],
+            "ير": ["قدير", "نصير", "مسير", "عبير", "منير", "غدير", "ضمير", "كبير", "بصير", "حرير"],
+            "ار": ["نهار", "منار", "وقار", "ديار", "أشعار", "أسرار", "أنوار", "مزار", "بحار", "أزهار"],
+            "ون": ["عيون", "شجون", "ظنون", "فتون", "لحون", "حنينون", "سكون", "صون", "غصون", "مكنون"],
+            "ال": ["جمال", "جلال", "وصال", "خيال", "كمال", "هلال", "منال", "مآل", "أملال", "ظلال"],
+            "يب": ["حبيب", "قريب", "طبيب", "مجيب", "نسيب", "رقيب", "عجيب", "خصيب", "أديب", "لهيب"]
+        };
+
+        function searchRhymeDict(query = "") {
+            const inputEl = document.getElementById('rhymeSearchInput');
+            const resultsEl = document.getElementById('rhymeDictResults');
+            if (!resultsEl) return;
+
+            const cleanQ = String(query || (inputEl ? inputEl.value : '') || "").trim().replace(/^ـ+/, '');
+            if (inputEl && query) inputEl.value = cleanQ;
+
+            if (!cleanQ) {
+                resultsEl.innerHTML = `<span class="text-xs text-stone-500">اكتب نهاية قافية أو اختر من الأزرار أعلاه لعرض الكلمات المقفاة.</span>`;
+                return;
+            }
+
+            let words = [];
+            if (rhymeDictionaryBank[cleanQ]) {
+                words = rhymeDictionaryBank[cleanQ];
+            } else {
+                const allWords = Object.values(rhymeDictionaryBank).flat();
+                words = allWords.filter(w => w.endsWith(cleanQ));
+                if (!words.length) {
+                    words = [`ندى ${cleanQ}`, `سنا ${cleanQ}`, `بهاء ${cleanQ}`, `وفاء ${cleanQ}`, `مجد ${cleanQ}`, `صفاء ${cleanQ}`];
+                }
+            }
+
+            resultsEl.innerHTML = words.map(word => `
+                <button type="button" onclick="copyText('${escapeJs(word)}')" class="px-4 py-2 rounded-xl bg-ivory-50 hover:bg-tealbrand-600 border border-stone-200 hover:border-tealbrand-600 text-tealbrand-900 hover:text-white font-poetry text-lg font-bold transition-all cursor-pointer" title="اضغط لنسخ الكلمة">
+                    ${word}
+                </button>
+            `).join('');
+        }
+
+        const rhymeSearchBtn = document.getElementById('rhymeSearchBtn');
+        const rhymeSearchInput = document.getElementById('rhymeSearchInput');
+        rhymeSearchBtn?.addEventListener('click', () => searchRhymeDict(rhymeSearchInput ? rhymeSearchInput.value : ''));
+        rhymeSearchInput?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                searchRhymeDict(rhymeSearchInput.value);
+            }
+        });
+
+        // --- 5. الاختبار العروضي التفاعلي ---
+        const quizQuestions = [
+            {
+                question: "ما البحر الشعري لهذا البيت؟",
+                sadr: "قِفا نَبكِ مِن ذِكرى حَبيبٍ وَمَنزِلِ",
+                ajuz: "بِسِقطِ اللِوى بَينَ الدَخولِ فَحَومَلِ",
+                options: ["البحر الطويل", "البحر البسيط", "البحر الوافر", "البحر الكامل"],
+                correct: "البحر الطويل"
+            },
+            {
+                question: "ما الغرض الشعري البارز في هذا البيت؟",
+                sadr: "الخَيلُ وَاللَيلُ وَالبَيداءُ تَعرِفُني",
+                ajuz: "وَالسَيفُ وَالرُمحُ وَالقِرطاسُ وَالقَلَمُ",
+                options: ["الرثاء", "الفخر والحماسة", "الهجاء", "الاعتذار"],
+                correct: "الفخر والحماسة"
+            },
+            {
+                question: "ما البحر الشعري لهذا البيت للمتنبي؟",
+                sadr: "عَلى قَدرِ أَهلِ العَزمِ تَأتي العَزائِمُ",
+                ajuz: "وَتَأتي عَلى قَدرِ الكِرامِ المَكارِمُ",
+                options: ["البحر الخفيف", "البحر الطويل", "البحر الرجز", "البحر المتقارب"],
+                correct: "البحر الطويل"
+            },
+            {
+                question: "ما البحر الشعري لهذا البيت لأبي القاسم الشابي؟",
+                sadr: "إِذا الشَّعْبُ يَوْمًا أَرَادَ الْحَيَاةَ",
+                ajuz: "فَلَا بُدَّ أَنْ يَسْتَجِيبَ الْقَدَرْ",
+                options: ["البحر المتقارب", "البحر البسيط", "البحر السريع", "البحر المديد"],
+                correct: "البحر المتقارب"
+            },
+            {
+                question: "ما الغرض الشعري الذي تشتهر به الخنساء؟",
+                sadr: "يُذَكِّرُني طُلوعُ الشَمسِ صَخراً",
+                ajuz: "وَأَذكُرُهُ لِكُلِّ غُروبِ شَمسِ",
+                options: ["المدح", "الوصف", "الرثاء", "الغزل"],
+                correct: "الرثاء"
+            },
+            {
+                question: "ما البحر الشعري لبيت أبي تمام (السيف أصدق أنباءً من الكتب)؟",
+                sadr: "السَيفُ أَصدَقُ أَنباءً مِنَ الكُتُبِ",
+                ajuz: "في حَدِّهِ الحَدُّ بَينَ الجِدِّ وَاللَعِبِ",
+                options: ["البحر البسيط", "البحر الطويل", "البحر الهزج", "البحر المنسرح"],
+                correct: "البحر البسيط"
+            }
+        ];
+
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function renderQuizQuestion() {
+            const progressEl = document.getElementById('quizProgress');
+            const scoreEl = document.getElementById('quizScore');
+            const qTextEl = document.getElementById('quizQuestionText');
+            const sadrEl = document.getElementById('quizVerseSadr');
+            const ajuzEl = document.getElementById('quizVerseAjuz');
+            const optionsEl = document.getElementById('quizOptions');
+            const feedbackEl = document.getElementById('quizFeedback');
+            const nextBtn = document.getElementById('nextQuizBtn');
+
+            if (!qTextEl || !optionsEl) return;
+            quizAnswered = false;
+            if (feedbackEl) {
+                feedbackEl.classList.add('hidden');
+                feedbackEl.textContent = '';
+            }
+            if (nextBtn) nextBtn.classList.add('hidden');
+
+            if (quizIndex >= quizQuestions.length) {
+                if (progressEl) progressEl.textContent = "اكتمل التحدي!";
+                if (scoreEl) scoreEl.textContent = String(quizScore);
+                qTextEl.textContent = "نتيجتك النهائية في التحدي العروضي";
+                sadrEl.textContent = `جمعت ${quizScore} من ${quizQuestions.length} نقاط`;
+                ajuzEl.textContent = quizScore >= 4 ? "أحسنت! ذائقة عروضية رفيعة" : "بداية موفقة! يمكنك إعادة المحاولة لتعزيز رصيدك";
+                optionsEl.innerHTML = `
+                    <button type="button" onclick="restartQuiz()" class="col-span-full py-3.5 px-6 rounded-2xl bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold text-sm cursor-pointer">
+                        إعادة التحدي من البداية
+                    </button>
+                `;
+                return;
+            }
+
+            const q = quizQuestions[quizIndex];
+            if (progressEl) progressEl.textContent = `السؤال ${quizIndex + 1} من ${quizQuestions.length}`;
+            if (scoreEl) scoreEl.textContent = String(quizScore);
+            qTextEl.textContent = q.question;
+            sadrEl.textContent = q.sadr;
+            ajuzEl.textContent = q.ajuz;
+
+            optionsEl.innerHTML = q.options.map(opt => `
+                <button type="button" onclick="submitQuizAnswer('${escapeJs(opt)}', this)" class="quiz-opt-btn p-4 rounded-2xl border border-stone-200 bg-white hover:border-tealbrand-500 hover:bg-tealbrand-50/40 text-stone-800 font-bold text-sm transition-all cursor-pointer text-right shadow-sm">
+                    ${opt}
+                </button>
+            `).join('');
+        }
+
+        function submitQuizAnswer(selectedOption, btnEl) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizQuestions[quizIndex];
+            const feedbackEl = document.getElementById('quizFeedback');
+            const scoreEl = document.getElementById('quizScore');
+            const nextBtn = document.getElementById('nextQuizBtn');
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+
+            allBtns.forEach(b => {
+                b.disabled = true;
+                if (b.textContent.trim() === q.correct) {
+                    b.classList.add('bg-tealbrand-50', 'border-tealbrand-500', 'text-tealbrand-900');
+                }
+            });
+
+            if (selectedOption === q.correct) {
+                quizScore += 1;
+                if (scoreEl) scoreEl.textContent = String(quizScore);
+                if (btnEl) btnEl.classList.add('ring-2', 'ring-tealbrand-500');
+                if (feedbackEl) {
+                    feedbackEl.className = "p-4 rounded-2xl text-sm font-bold text-center mb-4 bg-tealbrand-50 text-tealbrand-800 border border-tealbrand-200";
+                    feedbackEl.textContent = `إجابة صحيحة! (${q.correct})`;
+                    feedbackEl.classList.remove('hidden');
+                }
+            } else {
+                if (btnEl) btnEl.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-800');
+                if (feedbackEl) {
+                    feedbackEl.className = "p-4 rounded-2xl text-sm font-bold text-center mb-4 bg-rose-50 text-rose-800 border border-rose-200";
+                    feedbackEl.textContent = `إجابة غير دقيقة — الصواب هو: ${q.correct}`;
+                    feedbackEl.classList.remove('hidden');
+                }
+            }
+
+            if (nextBtn) {
+                nextBtn.textContent = quizIndex === quizQuestions.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي";
+                nextBtn.classList.remove('hidden');
+            }
+        }
+
+        function restartQuiz() {
+            quizIndex = 0;
+            quizScore = 0;
+            renderQuizQuestion();
+        }
+
+        document.getElementById('nextQuizBtn')?.addEventListener('click', () => {
+            quizIndex += 1;
+            renderQuizQuestion();
+        });
+
+        // --- 6. المختبر العروضي ومحلل القافية ---
+        const arabicVowels = new Set(['َ', 'ُ', 'ِ', 'ً', 'ٌ', 'ٍ']);
+        const shaddaChar = 'ّ';
+        const sukunChar = 'ْ';
+        const arabicLettersRegex = /[\u0621-\u064A]/;
+
+        function convertToArudAndSymbols(line) {
+            const cleanLine = String(line || "").trim();
+            if (!cleanLine) {
+                return { arudText: "—", symbols: "" };
+            }
+
+            let expanded = cleanLine
+                .replace(/ً/g, 'َن')
+                .replace(/ٌ/g, 'ُن')
+                .replace(/ٍ/g, 'ِن')
+                .replace(/آ/g, 'اَا')
+                .replace(/ى/g, 'ا');
+
+            let unfused = "";
+            for (let i = 0; i < expanded.length; i++) {
+                const ch = expanded[i];
+                if (ch === shaddaChar && unfused.length > 0) {
+                    const prev = unfused[unfused.length - 1];
+                    const nextVowel = (i + 1 < expanded.length && arabicVowels.has(expanded[i + 1])) ? expanded[i + 1] : 'َ';
+                    unfused = unfused.slice(0, -1) + prev + sukunChar + prev + nextVowel;
+                    if (i + 1 < expanded.length && arabicVowels.has(expanded[i + 1])) {
+                        i += 1;
+                    }
+                } else {
+                    unfused += ch;
+                }
+            }
+
+            let symbols = "";
+            let arudChars = [];
+            const tokens = [];
+
+            for (let i = 0; i < unfused.length; i++) {
+                const ch = unfused[i];
+                if (arabicLettersRegex.test(ch)) {
+                    const next = (i + 1 < unfused.length) ? unfused[i + 1] : "";
+                    const isExplicitSukun = next === sukunChar;
+                    const isExplicitVowel = arabicVowels.has(next);
+                    const isLongVowel = (ch === 'ا' || ch === 'و' || ch === 'ي') && !isExplicitVowel && tokens.length > 0;
+
+                    if (isExplicitSukun || isLongVowel) {
+                        tokens.push({ char: ch, kind: '0' });
+                        if (isExplicitSukun) i += 1;
+                    } else if (isExplicitVowel) {
+                        tokens.push({ char: ch, kind: '/' });
+                        i += 1;
+                    } else {
+                        const hasMoreLetters = unfused.slice(i + 1).split('').some(c => arabicLettersRegex.test(c));
+                        tokens.push({ char: ch, kind: hasMoreLetters ? '/' : '0' });
+                    }
+                }
+            }
+
+            for (let i = 0; i < tokens.length; i++) {
+                const t = tokens[i];
+                symbols += t.kind;
+                arudChars.push(t.char + (t.kind === '/' ? 'َ' : 'ْ'));
+                if ((i + 1) % 4 === 0 && i + 1 < tokens.length) {
+                    symbols += " ";
+                    arudChars.push(" ");
+                }
+            }
+
+            return {
+                arudText: arudChars.join('').replace(/\s+/g, ' ').trim() || cleanLine,
+                symbols: symbols.trim()
+            };
+        }
+
+        function analyzeRhyme(ajuz) {
+            const clean = String(ajuz || "").trim();
+            if (!clean) return "أدخل عجز البيت لتحليل القافية والروي.";
+
+            const lettersOnly = clean.split('').filter(c => arabicLettersRegex.test(c));
+            if (!lettersOnly.length) return "تعذر تحديد حرف الروي.";
+
+            const lastChar = lettersOnly[lettersOnly.length - 1];
+            const prevChar = lettersOnly.length > 1 ? lettersOnly[lettersOnly.length - 2] : "";
+            const hasRidf = ['ا', 'و', 'ي'].includes(prevChar);
+            const lastWord = clean.split(/\s+/).pop() || clean;
+
+            return `حرف الرَّوِيّ هو ( ${lastChar} ) — القافية في كلمة «${lastWord}»${hasRidf ? ` مع وجود ردف (${prevChar})` : ""}.`;
+        }
+
+        function runAnalyzer() {
+            const sadrVal = document.getElementById('sadrInput')?.value || "";
+            const ajuzVal = document.getElementById('ajuzInput')?.value || "";
+
+            const sadrRes = convertToArudAndSymbols(sadrVal);
+            const ajuzRes = convertToArudAndSymbols(ajuzVal);
+            const rhymeText = analyzeRhyme(ajuzVal);
+
+            const sadrArudEl = document.getElementById('sadrArudText');
+            const sadrSymEl = document.getElementById('sadrSymbols');
+            const ajuzArudEl = document.getElementById('ajuzArudText');
+            const ajuzSymEl = document.getElementById('ajuzSymbols');
+            const rhymeEl = document.getElementById('rhymeAnalysisText');
+
+            if (sadrArudEl) sadrArudEl.textContent = sadrRes.arudText;
+            if (sadrSymEl) sadrSymEl.textContent = sadrRes.symbols;
+            if (ajuzArudEl) ajuzArudEl.textContent = ajuzRes.arudText;
+            if (ajuzSymEl) ajuzSymEl.textContent = ajuzRes.symbols;
+            if (rhymeEl) rhymeEl.textContent = rhymeText;
+        }
+
+        document.getElementById('analyzeBtn')?.addEventListener('click', runAnalyzer);
+        document.getElementById('clearBtn')?.addEventListener('click', () => {
+            const sadrInput = document.getElementById('sadrInput');
+            const ajuzInput = document.getElementById('ajuzInput');
+            if (sadrInput) sadrInput.value = "";
+            if (ajuzInput) ajuzInput.value = "";
+            runAnalyzer();
+        });
+
+        document.querySelectorAll('.sample-verse-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const sadrInput = document.getElementById('sadrInput');
+                const ajuzInput = document.getElementById('ajuzInput');
+                if (sadrInput) sadrInput.value = btn.getAttribute('data-sadr') || "";
+                if (ajuzInput) ajuzInput.value = btn.getAttribute('data-ajuz') || "";
+                runAnalyzer();
+            });
+        });
+
+        document.getElementById('copyResultBtn')?.addEventListener('click', () => {
+            const sadr = document.getElementById('sadrInput')?.value || "";
+            const ajuz = document.getElementById('ajuzInput')?.value || "";
+            const sadrSym = document.getElementById('sadrSymbols')?.textContent || "";
+            const ajuzSym = document.getElementById('ajuzSymbols')?.textContent || "";
+            const rhyme = document.getElementById('rhymeAnalysisText')?.textContent || "";
+            copyText(`${sadr}\n${ajuz}\nرموز الصدر: ${sadrSym}\nرموز العجز: ${ajuzSym}\n${rhyme}`);
+        });
+
+        // --- التشغيل الأولي ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFeaturedQuote(0);
+            renderPurposeFilters("الكل");
+            renderPurposes("الكل");
+            renderEraFilters("الكل");
+            renderPioneers("الكل");
+            renderMeters();
+            renderRhymeLetters();
+            searchRhymeDict("ام");
+            renderQuizQuestion();
+            runAnalyzer();
+        });
+    </script>
+</body>
+</html>
